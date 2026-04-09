@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EdgeSlip VIP ULTIMATE — Professional Betting Intelligence</title>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/index.css" rel="stylesheet">
+<style>
+:root{
+--bg:#000000;--bg2:#050505;--bg3:#0a0a0a;--bg4:#111111;
+--card:rgba(15,15,15,.85);--card2:rgba(20,20,20,.9);
+--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.1);
+--text:#fff;--text2:#a0a0a0;--text3:#666;--text4:#444;
+--gold:#ffd700;--gold2:#ffaa00;--gold-dim:rgba(255,215,0,.06);
+--accent:#00ff88;--accent-dim:rgba(0,255,136,.08);
+--danger:#ff4455;--danger-dim:rgba(255,68,85,.08);
+--warning:#ffaa00;--warning-dim:rgba(255,170,0,.08);
+--blue:#4488ff;--blue-dim:rgba(68,136,255,.08);
+--purple:#aa44ff;--purple-dim:rgba(170,68,255,.08);
+--cyan:#00ccff;--cyan-dim:rgba(0,204,255,.08);
+--radius:16px;--radius-sm:12px;--radius-xs:8px;
+--font:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.page-in{animation:fadeUp .4s cubic-bezier(.22,1,.36,1) forwards}
+header{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(24px) saturate(200%);border-bottom:1px solid var(--border);padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.vip-logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.vip-logo .brand{font-size:18px;font-weight:900;letter-spacing:-.5px}
+.vip-logo .brand .e{background:linear-gradient(135deg,#fff,#aaa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.vip-logo .brand .d{color:var(--accent)}
+.vip-badge{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-size:7px;font-weight:900;padding:2px 5px;border-radius:3px;letter-spacing:.5px}
+.vip-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+.nav-btns{display:flex;align-items:center;gap:6px}
+.nav-btn{background:var(--bg4);border:1px solid var(--border2);color:var(--text2);padding:6px 10px;border-radius:var(--radius-xs);cursor:pointer;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px;transition:all .2s;font-family:var(--font)}
+.nav-btn:hover{background:var(--border2);color:var(--text)}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+#app{max-width:640px;margin:0 auto;padding:16px 16px 80px;min-height:calc(100vh - 56px)}
+.vip-hero{text-align:center;padding:28px 0 24px;position:relative}
+.vip-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:200px;background:radial-gradient(circle,rgba(0,255,136,.06),transparent 70%);pointer-events:none}
+.vip-hero h1{font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:6px}
+.vip-hero h1 .glow{background:linear-gradient(135deg,var(--accent),#00cc6a,var(--accent));background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+.vip-hero .sub{font-size:12px;color:var(--text2)}
+.vip-tag{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,rgba(0,255,136,.1),rgba(0,255,136,.02));border:1px solid rgba(0,255,136,.15);color:var(--accent);padding:4px 10px;border-radius:16px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-top:10px}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.stat-mini{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;text-align:center;backdrop-filter:blur(10px)}
+.stat-mini .sm-val{font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-mini .sm-lbl{font-size:7px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.cat{margin-bottom:20px}
+.cat-ttl{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;padding-left:2px}
+.cat-ttl::before{content:'';width:3px;height:14px;border-radius:2px}
+.cat-ttl.gold::before{background:var(--gold)}.cat-ttl.accent::before{background:var(--accent)}.cat-ttl.blue::before{background:var(--blue)}.cat-ttl.purple::before{background:var(--purple)}.cat-ttl.cyan::before{background:var(--cyan)}
+.tool-grid{display:grid;gap:6px}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;transition:all .25s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.t-card:hover{background:var(--card2);border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.t-card.vip-f{border-color:rgba(0,255,136,.15);background:linear-gradient(135deg,var(--card),rgba(0,255,136,.03))}
+.t-card.vip-f::after{content:'VIP';position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--accent),#00cc6a);color:#000;font-size:7px;font-weight:900;padding:1px 5px;border-radius:3px;letter-spacing:.5px}
+.t-card.new-tool::after{content:'NEW';position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--cyan),#0088cc);color:#000;font-size:7px;font-weight:900;padding:1px 5px;border-radius:3px;letter-spacing:.5px}
+.t-icon{width:36px;height:36px;background:var(--accent-dim);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all .25s}
+.t-card:hover .t-icon{transform:scale(1.1);background:rgba(0,255,136,.12)}
+.t-info h3{font-size:13px;font-weight:700;margin-bottom:1px}
+.t-info p{font-size:9px;color:var(--text2)}
+.g-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.g-card::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(0,255,136,.03),transparent 50%);pointer-events:none}
+.g-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);position:relative;z-index:1}
+.g-ic{width:40px;height:40px;background:linear-gradient(135deg,var(--accent-dim),rgba(0,255,136,.02));border:1px solid rgba(0,255,136,.1);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.g-ttl{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.g-sub{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.sec{margin-bottom:16px;position:relative;z-index:1}
+.sec-lbl{font-size:9px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.sec-lbl .n{width:16px;height:16px;background:linear-gradient(135deg,var(--accent),#00cc6a);color:#000;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900}
+.sec-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sec-row.g3{grid-template-columns:1fr 1fr 1fr}.sec-row.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+.inp{width:100%;background:var(--bg4);border:1px solid var(--border2);color:var(--text);padding:12px 12px;border-radius:var(--radius-sm);font-size:15px;font-family:var(--font);font-weight:600;outline:none;transition:all .2s}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.inp-sm{padding:10px;font-size:13px}
+.inp-wrap{display:flex;align-items:center;gap:6px}
+.inp-wrap .px{color:var(--text3);font-weight:600;font-size:13px}
+.inp-wrap input{background:transparent;border:none;padding:0;flex:1;font-size:17px;color:var(--text)}
+.inp-wrap input:focus{box-shadow:none}
+.inp-group{margin-bottom:10px}
+.inp-group label{display:block;font-size:8px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.tabs{display:flex;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:3px;margin-bottom:12px;flex-wrap:wrap;gap:2px}
+.tab{flex:1;padding:8px 8px;text-align:center;font-size:9px;font-weight:700;color:var(--text2);cursor:pointer;border-radius:7px;transition:all .2s;text-transform:uppercase;letter-spacing:.3px;user-select:none}
+.tab.active{background:linear-gradient(135deg,var(--accent),#00cc6a);color:#000;font-weight:800}
+input[type=range]{width:100%;-webkit-appearance:none;background:transparent;height:22px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;height:18px;width:18px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#00cc6a);cursor:pointer;margin-top:-7px;box-shadow:0 0 12px rgba(0,255,136,.3);transition:transform .15s}
+input[type=range]::-webkit-slider-runnable-track{width:100%;height:3px;background:var(--border2);border-radius:3px}
+.score-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.score-val{font-size:28px;font-weight:900;min-width:40px;text-align:center;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:6px 10px;color:var(--text)}
+.sc-btn{width:34px;height:34px;background:var(--bg4);border:1px solid var(--border2);color:var(--text);border-radius:var(--radius-xs);font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;user-select:none}
+.sc-btn:active{background:var(--accent);color:#000;border-color:var(--accent);transform:scale(.9)}
+.sc-vs{font-size:12px;color:var(--text3);font-weight:600}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius-sm);margin-bottom:10px}
+.tgl-info{display:flex;align-items:center;gap:8px}
+.tgl-ic{width:30px;height:30px;background:var(--card);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tgl-tx{font-size:10px;font-weight:600}.tgl-ds{font-size:8px;color:var(--text2);margin-top:1px}
+.sw{width:38px;height:20px;background:var(--border2);border-radius:10px;position:relative;cursor:pointer;transition:all .25s;flex-shrink:0}
+.sw.on{background:var(--accent)}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:all .25s}
+.sw.on::after{left:20px}
+.mom-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.mom-bar{height:6px;background:var(--border2);border-radius:4px;overflow:hidden;display:flex;margin:10px 0}
+.m-h{height:100%;background:linear-gradient(90deg,var(--accent),#00cc6a);transition:width .6s cubic-bezier(.22,1,.36,1);border-radius:4px 0 0 4px}
+.m-d{height:100%;background:linear-gradient(90deg,var(--warning),#ff8800);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.m-a{height:100%;background:linear-gradient(90deg,var(--danger),#cc3344);transition:width .6s cubic-bezier(.22,1,.36,1);border-radius:0 4px 4px 0}
+.mom-lbls{display:flex;justify-content:space-between;font-size:11px;font-weight:700}
+.p-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;backdrop-filter:blur(10px)}
+.p-st{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:6px;color:var(--accent)}
+.p-st::before{content:'';width:3px;height:12px;background:var(--accent);border-radius:2px}
+.pg{display:grid;gap:6px}.pg.g2{grid-template-columns:repeat(2,1fr)}.pg.g3{grid-template-columns:repeat(3,1fr)}
+.pi{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius-xs);padding:10px 8px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.pi:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,255,136,.1)}
+.pi.sel{border-color:var(--accent);background:var(--accent-dim)}
+.pi .lb{font-size:7px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:3px}
+.pi .vl{font-size:15px;font-weight:800;color:var(--text)}.pi .vl.a{color:var(--accent)}.pi .vl.d{color:var(--danger)}.pi .vl.w{color:var(--warning)}
+.pi .od{font-size:8px;color:var(--accent);font-weight:600;margin-top:2px;opacity:.7}
+.mw{overflow-x:auto;padding-bottom:8px}
+.mgrid{display:grid;grid-template-columns:30px repeat(6,1fr);gap:3px;min-width:280px}
+.mh2{text-align:center;font-size:10px;font-weight:700;color:var(--text3);padding:3px 0}
+.ml{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text3)}
+.mc{background:var(--bg4);border-radius:4px;padding:7px 2px;text-align:center;font-size:10px;font-weight:600;color:var(--text3)}
+.mc.hl{background:var(--accent-dim);color:var(--accent);font-weight:700;border:1px solid rgba(0,255,136,.1)}
+.mc.ts{background:rgba(0,255,136,.15);color:var(--accent);font-weight:800;border:1px solid rgba(0,255,136,.15)}
+.tsi{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-xs);margin-bottom:6px}
+.tsi.top{background:var(--accent-dim);border-color:rgba(0,255,136,.15)}
+.tsr{font-size:9px;color:var(--text3);font-weight:600;width:18px;text-align:center}
+.tss{font-size:14px;font-weight:800;color:var(--text);flex:1}.tsi.top .tss{color:var(--accent)}
+.tsp{font-size:11px;font-weight:700;color:var(--text2)}.tsi.top .tsp{color:var(--accent)}
+.tso{font-size:9px;color:var(--accent);font-weight:600}
+.cb{border-radius:var(--radius-sm);padding:10px;margin-bottom:12px;text-align:center}
+.cb.live{background:linear-gradient(135deg,rgba(0,255,136,.06),rgba(0,204,106,.03));border:1px solid rgba(0,255,136,.12)}
+.cb.pm{background:linear-gradient(135deg,rgba(0,255,136,.04),rgba(0,204,106,.02));border:1px solid var(--border)}
+.cb .t{font-size:10px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+.cb .s{font-size:8px;color:var(--text2);margin-top:2px}
+.div{display:flex;align-items:center;gap:12px;margin:20px 0}
+.div .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+.div .tx{font-size:8px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:2px;white-space:nowrap}
+.pipe{display:flex;align-items:center;justify-content:center;gap:3px;margin-bottom:16px;padding:8px 6px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);flex-wrap:wrap}
+.pst{display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:5px;font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:.2px}
+.pst.dn{background:linear-gradient(135deg,var(--accent),#00cc6a);color:#000}
+.pst.wt{background:var(--card);color:var(--text3);border:1px solid var(--border)}
+.pa2{color:var(--text3);font-size:8px;opacity:.4}
+.sb{background:linear-gradient(135deg,rgba(0,255,136,.06),rgba(0,255,136,.02));border:1px solid rgba(0,255,136,.15);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;animation:slideIn .3s ease}
+.sbl{display:flex;align-items:center;gap:8px}
+.sbi{font-size:20px}
+.sbn{font-size:12px;font-weight:800;color:var(--accent)}
+.sbd{font-size:8px;color:var(--text2);margin-top:2px}
+.sbc{background:rgba(255,68,85,.1);border:1px solid rgba(255,68,85,.15);color:var(--danger);padding:4px 8px;border-radius:5px;font-size:8px;font-weight:700;cursor:pointer;text-transform:uppercase;transition:all .2s}
+.oc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.occ{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px;position:relative}
+.occ .ol{font-size:7px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.occ .ov{font-size:24px;font-weight:900;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.occ .os{font-size:8px;color:var(--text2);margin-top:2px}
+.bki{width:100%;background:var(--bg4);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:var(--radius-xs);font-size:22px;font-family:var(--font);font-weight:800;outline:none;text-align:center;transition:all .2s}
+.bki:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.rrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:12px}
+.rbtn{padding:10px 6px;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-xs);text-align:center;cursor:pointer;transition:all .2s}
+.rbtn.act{background:var(--bg4);border-color:var(--accent)}
+.rbtn .rl{font-size:8px;font-weight:700;color:var(--text2);text-transform:uppercase}
+.rbtn.act .rl{color:var(--accent)}
+.rbtn .rv{font-size:9px;color:var(--text3);margin-top:2px}
+.sr{display:flex;align-items:center;gap:8px}
+.slbl{font-size:8px;color:var(--text3);font-weight:600;white-space:nowrap}
+.strk{flex:1;position:relative;height:28px;display:flex;align-items:center}
+.sv2{font-size:14px;font-weight:900;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:44px;text-align:center}
+.slbls{display:flex;justify-content:space-between;margin-top:2px}
+.slbls span{font-size:7px;color:var(--text3);text-transform:uppercase;font-weight:600}
+.wb{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:18px;margin-top:16px;position:relative;overflow:hidden}
+.wb::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.wb.pos::before{background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.wb.neg::before{background:linear-gradient(90deg,transparent,var(--danger),transparent)}
+.wh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.wt2{font-size:9px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+.wbdg{padding:3px 8px;border-radius:4px;font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.wbdg.pos{background:rgba(255,215,0,.1);color:var(--gold)}
+.wbdg.neg{background:rgba(255,68,85,.1);color:var(--danger)}
+.wa2{display:flex;align-items:baseline;justify-content:space-between}
+.wlab{font-size:7px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.wval{font-size:44px;font-weight:900;color:var(--text);letter-spacing:-1px;line-height:1}
+.wval.neg{color:var(--danger)}
+.wval .ct{font-size:20px;color:var(--text2);font-weight:600}
+.wcpy{font-size:8px;color:var(--text2);cursor:pointer;transition:color .2s}
+.wcpy:hover{color:var(--accent)}
+.wbar{height:4px;background:var(--border2);border-radius:3px;margin:12px 0;overflow:hidden}
+.wbar .wf{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.wbar .wf.pos{background:linear-gradient(90deg,var(--accent),#00cc6a)}
+.wbar .wf.neg{background:linear-gradient(90deg,var(--danger),#cc3344)}
+.wmeta{display:flex;justify-content:space-between;font-size:9px;margin-bottom:12px}
+.wmeta .pct{color:var(--accent);font-weight:700}
+.wmeta .frac{color:var(--text2)}
+.scards{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px;text-align:center}
+.scard .sl{font-size:7px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.scard .sv{font-size:16px;font-weight:800;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.scard .sv.dng{background:linear-gradient(135deg,var(--danger),#cc3344);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bd{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-top:14px}
+.bdh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.bdt{font-size:8px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px}
+.bdbg{background:linear-gradient(135deg,var(--accent),#00cc6a);color:#000;padding:1px 5px;border-radius:3px;font-size:6px;font-weight:800;text-transform:uppercase}
+.bdr{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)}
+.bdr:last-child{border-bottom:none}
+.bdl{font-size:9px;color:var(--text2)}
+.bdv{font-size:11px;font-weight:700;color:var(--text)}.bdv.a{color:var(--accent)}.bdv.d{color:var(--danger)}
+.vm{margin-top:12px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.vmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.vml{font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+.vmv{font-size:12px;font-weight:800}
+.vmb{height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+.vmf{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.vmf.pos{background:linear-gradient(90deg,var(--accent),#00cc6a)}
+.vmf.neg{background:linear-gradient(90deg,var(--danger),#cc3344)}
+.vmlbls{display:flex;justify-content:space-between;margin-top:4px;font-size:7px;color:var(--text3);text-transform:uppercase;font-weight:600}
+.pb{margin-top:12px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.pbt{font-size:8px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.pbg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pbi{text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)}
+.pbi .pil{font-size:7px;color:var(--text2);margin-bottom:2px}
+.pbi .piv{font-size:12px;font-weight:800;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pbi .piv.d{background:linear-gradient(135deg,var(--danger),#cc3344);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.bt-entry{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:6px}
+.bt-entry-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.bt-entry-label{font-size:8px;color:var(--text2);text-transform:uppercase}
+.bt-entry-val{font-size:11px;font-weight:700}
+.bt-entry-val.profit{color:var(--accent)}
+.bt-entry-val.loss{color:var(--danger)}
+.opt-group{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px}
+.opt-group-title{font-size:9px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.opt-group-title::before{content:'';width:2px;height:10px;background:var(--accent);border-radius:1px}
+.opt-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)}
+.opt-row:last-child{border-bottom:none}
+.opt-label{font-size:10px;color:var(--text2);font-weight:600}
+.opt-value{font-size:11px;font-weight:700;color:var(--text)}
+.opt-value.accent{color:var(--accent)}
+.opt-value.danger{color:var(--danger)}
+.opt-value.warning{color:var(--warning)}
+select.inp-sm{appearance:none;-webkit-appearance:none;background-image:url("image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.tag{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:8px;font-weight:700;text-transform:uppercase}
+.tag.gold{background:var(--gold-dim);color:var(--gold)}
+.tag.accent{background:var(--accent-dim);color:var(--accent)}
+.tag.danger{background:var(--danger-dim);color:var(--danger)}
+.tag.blue{background:var(--blue-dim);color:var(--blue)}
+.redcard-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:10px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-xs)}
+.redcard-row.red-active{border-color:rgba(255,68,85,.2);background:rgba(255,68,85,.04)}
+.redcard-label{font-size:9px;font-weight:600;color:var(--text2);min-width:50px}
+.redcard-team{font-size:10px;font-weight:700;color:var(--text);min-width:50px}
+.redcard-controls{display:flex;align-items:center;gap:6px}
+.rc-btn{width:30px;height:30px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.rc-btn:active{transform:scale(.9)}
+.rc-btn.red{background:var(--danger-dim);border-color:rgba(255,68,85,.2);color:var(--danger)}
+.rc-count{font-size:14px;font-weight:800;color:var(--text);min-width:16px;text-align:center}
+.redcard-impact{font-size:8px;color:var(--danger);margin-left:4px;font-weight:600}
+.arb-auto-info{background:var(--accent-dim);border:1px solid rgba(0,255,136,.15);border-radius:var(--radius-xs);padding:12px;margin:10px 0}
+.arb-auto-info .arb-auto-label{font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.arb-auto-info .arb-auto-value{font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.arb-auto-info .arb-auto-sub{font-size:8px;color:var(--text2);margin-top:2px}
+
+/* SIMULATOR SPECIFIC */
+.sim-progress{width:100%;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:12px 0}
+.sim-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#00cc6a,var(--accent));background-size:200% 100%;animation:shimmer 1s linear infinite;transition:width .1s}
+.sim-status{text-align:center;padding:10px;color:var(--accent);font-size:12px;font-weight:700}
+.sim-scoreboard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden}
+.sim-scoreboard.finished{border-color:rgba(0,255,136,.2)}
+.sim-time{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.sim-score{display:flex;align-items:center;justify-content:center;gap:20px;margin:12px 0}
+.sim-team{text-align:center}
+.sim-team-name{font-size:11px;font-weight:700;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.sim-team-score{font-size:50px;font-weight:900;color:var(--text)}
+.sim-vs{font-size:20px;color:var(--text3);font-weight:600}
+.sim-xg-bar{display:flex;height:6px;background:var(--border2);border-radius:3px;overflow:hidden;margin-top:12px}
+.sim-xg-home{background:linear-gradient(90deg,var(--accent),#00cc6a);transition:width .5s}
+.sim-xg-away{background:linear-gradient(90deg,var(--danger),#cc3344);transition:width .5s}
+.sim-xg-labels{display:flex;justify-content:space-between;font-size:8px;color:var(--text2);margin-top:4px}
+.sim-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.sim-stat{text-align:center;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xs)}
+.sim-stat-label{font-size:7px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.sim-stat-val{font-size:14px;font-weight:800;color:var(--text)}.sim-stat-val.a{color:var(--accent)}.sim-stat-val.d{color:var(--danger)}
+.sim-scenario{background:linear-gradient(135deg,rgba(0,255,136,.06),rgba(0,204,106,.03));border:1px solid rgba(0,255,136,.12);border-radius:var(--radius-sm);padding:14px;margin-top:12px;text-align:center}
+.sim-scenario-icon{font-size:26px;margin-bottom:4px}
+.sim-scenario-text{font-size:12px;font-weight:700;color:var(--accent)}
+.sim-scenario-desc{font-size:9px;color:var(--text2);margin-top:2px}
+.sim-finished-banner{background:linear-gradient(135deg,rgba(0,255,136,.1),rgba(0,204,106,.05));border:1px solid rgba(0,255,136,.2);border-radius:var(--radius);padding:16px;margin:14px 0;text-align:center}
+.sim-finished-banner .ff-text{font-size:14px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.sim-finished-banner .ff-score{font-size:30px;font-weight:900;color:var(--text);margin:4px 0}
+.sim-finished-banner .ff-sub{font-size:9px;color:var(--text2)}
+.sim-markets{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px}
+.sim-markets-title{font-size:9px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.sim-market-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.sim-market-item:last-child{border-bottom:none}
+.sim-market-name{font-size:11px;color:var(--text2);min-width:100px}
+.sim-market-odds{font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:45px;text-align:right}
+.sim-market-odds.up{background:linear-gradient(135deg,var(--accent),#00cc6a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sim-market-odds.down{background:linear-gradient(135deg,var(--danger),#cc3344);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sim-market-prob{font-size:10px;color:var(--text3);min-width:40px;text-align:right}
+.sim-recommendations{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px}
+.sim-rec-title{font-size:9px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.sim-rec-title::before{content:'💡';font-size:12px}
+.sim-rec-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.sim-rec-item:last-child{border-bottom:none}
+.sim-rec-icon{font-size:14px}
+.sim-rec-text{font-size:10px;color:var(--text2);flex:1}
+.sim-rec-value{font-size:11px;font-weight:700;color:var(--accent);min-width:60px;text-align:right}
+</style>
+</head>
+<body>
+<header>
+<div class="vip-logo" onclick="app.goHome()"><div class="brand"><span class="e">EDGE</span><span class="d">SLIP</span></div><div class="vip-badge">VIP</div><div class="vip-dot"></div></div>
+<div class="nav-btns">
+<button class="nav-btn" id="back-btn" onclick="app.goBack()" disabled>← Retour</button>
+<button class="nav-btn" id="home-btn" onclick="app.goHome()" disabled>🏠</button>
+</div>
+</header>
+<div id="app"></div>
+<script>
+const tools=[
+{id:'units',icon:'💰',name:'Unit Tracker',desc:'Track ROI & Bankroll',cat:'core'},
+{id:'implied',icon:'📊',name:'Implied Probability',desc:'Find value in odds',cat:'core',isNew:true},
+{id:'dnd',icon:'⚖️',name:'Draw No Bet',desc:'DNB & Double Chance',cat:'core'},
+{id:'arb',icon:'🔀',name:'Arbitrage',desc:'Auto risk-free profit finder',cat:'core'},
+{id:'htft',icon:'🔄',name:'HT/FT Predictor',desc:'Half Time/Full Time',cat:'models',isNew:true},
+{id:'correctscore',icon:'🎯',name:'Correct Score',desc:'Exact score probabilities',cat:'models',isNew:true},
+{id:'poisson',icon:'⚽',name:'Poisson Predictor',desc:'Live probabilities & Matrix',cat:'models'},
+{id:'sim',icon:'🎬',name:'Match Simulator',desc:'10,000 Monte Carlo simulations',cat:'models',isNew:true},
+{id:'pk',icon:'🎯',name:'Poisson → Kelly',desc:'AI-Fused Models + Kelly',cat:'models',isVip:true},
+{id:'kelly',icon:'📈',name:'Kelly Criterion',desc:'Optimal bet sizing',cat:'models'},
+{id:'asian',icon:'🌏',name:'Asian Handicap',desc:'AH converter & odds',cat:'models',isNew:true},
+{id:'props',icon:'👤',name:'Player Props Calc',desc:'Player market probabilities',cat:'models',isNew:true},
+{id:'ev',icon:'🧮',name:'Expected Value',desc:'Calculate +EV',cat:'value'},
+{id:'vig',icon:'🏦',name:'No-Vig Calculator',desc:'Remove juice, find fair',cat:'value'},
+{id:'valuebet',icon:'💎',name:'Value Bet Scanner',desc:'Scan for +EV bets',cat:'value',isNew:true},
+{id:'clv',icon:'📉',name:'CLV Tracker',desc:'Closing Line Value',cat:'value'},
+{id:'lineshop',icon:'🔍',name:'Line Shopping',desc:'Multi-bookmaker comparator',cat:'analytics',isNew:true},
+{id:'drawdown',icon:'📉',name:'Drawdown Analyzer',desc:'Risk & recovery calculator',cat:'analytics',isNew:true},
+{id:'streak',icon:'🔥',name:'Streak Analyzer',desc:'Win/Loss streak stats',cat:'analytics',isNew:true},
+{id:'bksim',icon:'🎲',name:'Bankroll Simulator',desc:'Monte Carlo simulation',cat:'analytics',isNew:true},
+{id:'roi',icon:'📊',name:'ROI Tracker',desc:'Profit analysis',cat:'analytics',isNew:true},
+{id:'bettrack',icon:'📝',name:'Bet Tracker',desc:'Log & track your bets',cat:'analytics',isNew:true},
+{id:'odds',icon:'🔄',name:'Odds Converter',desc:'All formats & prob',cat:'tools'},
+{id:'freebet',icon:'🎁',name:'Free Bet Converter',desc:'Maximize bonus value',cat:'tools'},
+{id:'hedge',icon:'🛡️',name:'Hedge Calculator',desc:'Lock in profit',cat:'tools'},
+{id:'parlay',icon:'🔗',name:'Parlay Calculator',desc:'Multi-leg payouts',cat:'tools'},
+];
+const catNames={core:'⚡ Core Tools',models:'🧠 Predictive Models',value:'💎 Value Detection',analytics:'📈 Analytics',tools:'🛠️ Utilities'};
+const catColors={core:'gold',models:'accent',value:'blue',analytics:'purple',tools:'cyan'};
+
+const app={
+cv:'home',
+history:['home'],
+ps:{hx:1.5,ax:1.1,sc:{h:0,a:0},mn:0,lv:false,homeRC:0,awayRC:0},
+am:'total',af:'decimal',kf:.5,kof:'decimal',hs:'equal',hof:'american',vf:'american',nvo:2,
+pk:{hx:1.5,ax:1.1,sc:{h:0,a:0},mn:0,lv:false,bk:1000,kf:.5,kf2:'decimal',sm:null,bo:2,cr:null,homeRC:0,awayRC:0},
+simState:null,
+btBets:[],
+asianLine:-0.5,
+
+goHome(){this.navigate('home',true)},
+goBack(){if(this.history.length>1){this.history.pop();this.navigate(this.history[this.history.length-1],false,false);}},
+nav(id){this.history.push(id);this.navigate(id,false,true);},
+navigate(id){
+this.cv=id;const c=document.getElementById('app');c.innerHTML='';c.className='page-in';void c.offsetWidth;c.className='';
+document.getElementById('back-btn').disabled=this.history.length<=1;
+document.getElementById('home-btn').disabled=(id==='home');
+const t=tools.find(x=>x.id===id);
+if(id==='home'){
+let h=`<div class="vip-hero"><h1>Elite <span class="glow">Betting Intelligence</span></h1><div class="sub">Professional-grade tools for sharp bettors.</div><div class="vip-tag">✦ ${tools.length} TOOLS AVAILABLE ✦</div></div>`;
+h+=`<div class="stats-bar"><div class="stat-mini"><div class="sm-val">${tools.length}</div><div class="sm-lbl">Tools</div></div><div class="stat-mini"><div class="sm-val">${tools.filter(t=>t.isNew).length}</div><div class="sm-lbl">New</div></div><div class="stat-mini"><div class="sm-val">${tools.filter(t=>t.isVip).length}</div><div class="sm-lbl">VIP</div></div><div class="stat-mini"><div class="sm-val">5</div><div class="sm-lbl">Categories</div></div></div>`;
+const cats={};tools.forEach(t=>{if(!cats[t.cat])cats[t.cat]=[];cats[t.cat].push(t)});
+Object.keys(cats).forEach(cat=>{h+=`<div class="cat"><div class="cat-ttl ${catColors[cat]}">${catNames[cat]||cat}</div><div class="tool-grid">`;
+cats[cat].forEach(t=>{let cls='';if(t.isVip)cls=' vip-f';if(t.isNew)cls=' new-tool';h+=`<div class="t-card${cls}" onclick="app.nav('${t.id}')"><div class="t-icon">${t.icon}</div><div class="tool-info"><h3>${t.name}</h3><p>${t.desc}</p></div></div>`});
+h+=`</div></div>`;});
+c.innerHTML=h;
+}else if(t){
+let h=`<div style="margin-bottom:14px"><h1 style="font-size:20px;font-weight:800;margin-bottom:2px">${t.name}</h1><p style="font-size:10px;color:var(--text2)">${t.desc}</p></div>`;
+const vm={units:'vU',implied:'vIP',dnd:'vD',arb:'vA',poisson:'vP',sim:'vSim',pk:'vPK',kelly:'vK',asian:'vAH',ev:'vEV',vig:'vV',clv:'vC',lineshop:'vLineShop',drawdown:'vDrawdown',streak:'vStreak',bksim:'vBkSim',roi:'vROI',bettrack:'vBT',odds:'vO',freebet:'vFB',hedge:'vH',parlay:'vPL',htft:'vHTFT',correctscore:'vCS',valuebet:'vVB',props:'vProps'};
+if(vm[id])h+=this[vm[id]]();c.innerHTML=h;
+const im={arb:'iA',poisson:'iP',pk:'iPK',units:'iU',dnd:'iD',odds:'iO',vig:'iV',streak:'iStreak',bksim:'iBkSim',roi:'iROI',sim:'iSim',bettrack:'iBT',valuebet:'iVB',kelly:'iK'};
+if(im[id])this[im[id]]();
+}
+window.scrollTo(0,0);
+},
+
+_pe(hx,ax,mn,ch,ca,lv,homeRC,awayRC){
+homeRC=homeRC||0;awayRC=awayRC||0;let tf=1,lh=hx,la=ax,mi='';
+if(lv){if(mn>=90){tf=0;lh=0;la=0}else{tf=(90-mn)/90;lh=hx*tf;la=ax*tf}}
+if(homeRC>0){lh*=Math.pow(0.65,homeRC);la*=Math.pow(1.15,homeRC)}
+if(awayRC>0){la*=Math.pow(0.65,awayRC);lh*=Math.pow(1.15,awayRC)}
+if(lv&&mn>0&&tf>0){const sd=ch-ca,pf=mn/90;
+if(sd>0&&homeRC===0&&awayRC===0){lh*=(1-.2*pf);la*=(1+.25*pf);mi='📊 Home leading — Away pressing'}
+else if(sd<0&&homeRC===0&&awayRC===0){lh*=(1+.25*pf);la*=(1-.2*pf);mi='📊 Away leading — Home pressing'}
+else if(homeRC===0&&awayRC===0){if(mn>70){lh*=.9;la*=.9;mi='📊 Draw — Cautious late game'}else mi='📊 Draw — Game open'}}
+if(homeRC>0)mi+=` 🔴 Home ${homeRC} red`;if(awayRC>0)mi+=` 🔴 Away ${awayRC} red`;
+const fact=n=>{if(n<=1)return 1;let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const pois=(l,k)=>{if(l<=0)return k===0?1:0;return Math.pow(l,k)*Math.exp(-l)/fact(k)};
+let hw=0,dr=0,aw=0,o05=0,u05=0,o15=0,u15=0,o25=0,u25=0,o35=0,u35=0,by=0,bn=0,d1=0,d2=0,sc=[],cl=[];const mg=5;
+for(let ay=0;ay<=mg;ay++)for(let hy=0;hy<=mg;hy++){const sp=pois(lh,hy)*pois(la,ay),fH=ch+hy,fA=ca+ay,tg=fH+fA;
+if(fH>fA)hw+=sp;else if(fH===fA)dr+=sp;else aw+=sp;if(fH>=fA)d1+=sp;if(fA>=fH)d2+=sp;
+if(fH>=1&&fA>=1)by+=sp;else bn+=sp;if(tg>=1)o05+=sp;else u05+=sp;if(tg>=2)o15+=sp;else u15+=sp;if(tg>=3)o25+=sp;else u25+=sp;if(tg>=4)o35+=sp;else u35+=sp;
+sc.push({score:`${fH}-${fA}`,prob:sp,pct:sp*100});const pv=sp*100;let cc='mc';if(pv>10)cc+=' ts';else if(pv>6)cc+=' hl';cl.push({c:cc,t:pv.toFixed(1)+'%'});}
+sc.sort((a,b)=>b.prob-a.prob);const tp=v=>Math.min(100,Math.max(0,v*100));
+return{lh,la,mi,tf,hw,dr,aw,o05,u05,o15,u15,o25,u25,o35,u35,by,bn,d1,d2,top5:sc.slice(0,5),cl,mg,tp};
+},
+_mkts(r){return[
+{id:'home',icon:'🏠',name:'Home Win (1)',desc:'Home team to win',p:r.hw,f:1/r.hw},
+{id:'draw',icon:'🤝',name:'Draw (X)',desc:'Match ends in draw',p:r.dr,f:1/r.dr},
+{id:'away',icon:'✈️',name:'Away Win (2)',desc:'Away team to win',p:r.aw,f:1/r.aw},
+{id:'dc1x',icon:'🔰',name:'Double Chance 1X',desc:'Home or Draw',p:r.d1,f:1/r.d1},
+{id:'dcx2',icon:'🔰',name:'Double Chance X2',desc:'Draw or Away',p:r.d2,f:1/r.d2},
+{id:'o05',icon:'⬆️',name:'Over 0.5',desc:'1+ goals',p:r.o05,f:1/r.o05},
+{id:'u05',icon:'⬇️',name:'Under 0.5',desc:'0 goals',p:r.u05,f:1/r.u05},
+{id:'o15',icon:'⬆️',name:'Over 1.5',desc:'2+ goals',p:r.o15,f:1/r.o15},
+{id:'u15',icon:'⬇️',name:'Under 1.5',desc:'0-1 goals',p:r.u15,f:1/r.u15},
+{id:'o25',icon:'⬆️',name:'Over 2.5',desc:'3+ goals',p:r.o25,f:1/r.o25},
+{id:'u25',icon:'⬇️',name:'Under 2.5',desc:'0-2 goals',p:r.u25,f:1/r.u25},
+{id:'o35',icon:'⬆️',name:'Over 3.5',desc:'4+ goals',p:r.o35,f:1/r.o35},
+{id:'u35',icon:'⬇️',name:'Under 3.5',desc:'0-3 goals',p:r.u35,f:1/r.u35},
+{id:'by',icon:'⚽',name:'BTTS Yes',desc:'Both teams score',p:r.by,f:1/r.by},
+{id:'bn',icon:'🚫',name:'BTTS No',desc:'At least one clean sheet',p:r.bn,f:1/r.bn},
+{id:'s1',icon:'🏆',name:`Score ${r.top5[0].score}`,desc:'#1 Most Likely',p:r.top5[0].pct/100,f:1/r.top5[0].prob},
+{id:'s2',icon:'🥈',name:`Score ${r.top5[1].score}`,desc:'#2 Most Likely',p:r.top5[1].pct/100,f:1/r.top5[1].prob},
+{id:'s3',icon:'🥉',name:`Score ${r.top5[2].score}`,desc:'#3 Most Likely',p:r.top5[2].pct/100,f:1/r.top5[2].prob},
+{id:'s4',icon:'4️⃣',name:`Score ${r.top5[3].score}`,desc:'#4 Most Likely',p:r.top5[3].pct/100,f:1/r.top5[3].prob},
+{id:'s5',icon:'5️⃣',name:`Score ${r.top5[4].score}`,desc:'#5 Most Likely',p:r.top5[4].pct/100,f:1/r.top5[4].prob}
+]},
+_rP(r,s,oc,sid){const tp=r.tp,ctx=s.lv?(s.mn>=90?'Match Finished':`Live ${s.mn}'`):'Pre-Match (90\')',cls=s.lv?'live':'pm';
+let h=`<div class="cb ${cls}"><div class="t">📍 ${ctx}</div><div class="s">Score: ${s.sc.h} - ${s.sc.a}</div></div>`;
+if(s.lv){h+=`<div class="mom-box"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:8px;font-weight:700;color:var(--text2);text-transform:uppercase">Win Probability</span><span style="font-size:7px;color:var(--accent)">${r.mi}</span></div><div class="mom-bar"><div class="m-h" style="width:${tp(r.hw)}%"></div><div class="m-d" style="width:${tp(r.dr)}%"></div><div class="m-a" style="width:${tp(r.aw)}%"></div></div><div class="mom-lbls"><span style="color:var(--accent)">H ${tp(r.hw).toFixed(1)}%</span><span style="color:var(--warning)">D ${tp(r.dr).toFixed(1)}%</span><span style="color:var(--danger)">A ${tp(r.aw).toFixed(1)}%</span></div><div style="font-size:7px;color:var(--text3);text-align:center;margin-top:4px">xG: H ${r.lh.toFixed(2)} | A ${r.la.toFixed(2)} | ${Math.max(0,90-s.mn)}' left</div></div>`;}
+const mk=(id,lb,v,c)=>`<div class="pi ${sid===id?'sel':''}" onclick="${oc}('${id}')"><div class="lb">${lb}</div><div class="vl ${c}">${tp(v).toFixed(1)}%</div><div class="od">${(1/v).toFixed(2)}</div></div>`;
+h+=`<div class="p-sec"><div class="p-st">Final Result (1X2)</div><div class="pg g3">${mk('home','Home (1)',r.hw,'a')}${mk('draw','Draw (X)',r.dr,'w')}${mk('away','Away (2)',r.aw,'d')}</div></div>`;
+h+=`<div class="p-sec"><div class="p-st">Double Chance</div><div class="pg g2">${mk('dc1x','1X',r.d1,'a')}${mk('dcx2','X2',r.d2,'w')}</div></div>`;
+h+=`<div class="p-sec"><div class="p-st">Over / Under Goals</div>`;
+[['o05','u05','0.5'],['o15','u15','1.5'],['o25','u25','2.5'],['o35','u35','3.5']].forEach(([ok,uk,ln],idx)=>{
+h+=`<div style="font-size:8px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:2px;${idx>0?'margin-top:5px':''}">Over ${ln} / Under ${ln}</div>`;
+h+=`<div class="pg g2" style="margin-bottom:4px">${mk(ok,'Over '+ln,r[ok],'a')}${mk(uk,'Under '+ln,r[uk],'d')}</div>`;});
+h+=`</div>`;
+h+=`<div class="p-sec"><div class="p-st">Both Teams To Score</div><div class="pg g2">${mk('by','BTTS Yes',r.by,'a')}${mk('bn','BTTS No',r.bn,'d')}</div></div>`;
+let t5='';r.top5.forEach((sc,i)=>{const it=i===0,sid2='s'+(i+1);t5+=`<div class="tsi ${sid2===sid?'sel':''}" onclick="${oc}('${sid2}')"><div class="tsr">${it?'👑':'#'+(i+1)}</div><div class="tss">${sc.score}</div><div class="tsp">${sc.pct.toFixed(1)}%</div><div class="tso">${(1/sc.prob).toFixed(2)}</div></div>`;});
+h+=`<div class="p-sec"><div class="p-st">Top 5 Scores</div>${t5}</div>`;
+let mh=`<div></div>`;for(let x=0;x<=r.mg;x++)mh+=`<div class="mh2">${x}</div>`;let ci=0;for(let ay=0;ay<=r.mg;ay++){mh+=`<div class="ml">${ay}</div>`;for(let hy=0;hy<=r.mg;hy++){mh+=`<div class="${r.cl[ci].c}">${r.cl[ci].t}</div>`;ci++}}
+h+=`<div class="p-sec"><div class="p-st">Score Matrix</div><div class="mw"><div class="mgrid">${mh}</div></div></div>`;return h;
+},
+_rResults(r){const tp=r.tp;let h='';
+h+=`<div class="p-sec"><div class="p-st">Final Result (1X2)</div><div class="pg g3"><div class="pi"><div class="lb">Home (1)</div><div class="vl a">${tp(r.hw).toFixed(1)}%</div><div class="od">${(1/r.hw).toFixed(2)}</div></div><div class="pi"><div class="lb">Draw (X)</div><div class="vl w">${tp(r.dr).toFixed(1)}%</div><div class="od">${(1/r.dr).toFixed(2)}</div></div><div class="pi"><div class="lb">Away (2)</div><div class="vl d">${tp(r.aw).toFixed(1)}%</div><div class="od">${(1/r.aw).toFixed(2)}</div></div></div></div>`;
+h+=`<div class="p-sec"><div class="p-st">Double Chance</div><div class="pg g2"><div class="pi"><div class="lb">1X</div><div class="vl a">${tp(r.d1).toFixed(1)}%</div><div class="od">${(1/r.d1).toFixed(2)}</div></div><div class="pi"><div class="lb">X2</div><div class="vl w">${tp(r.d2).toFixed(1)}%</div><div class="od">${(1/r.d2).toFixed(2)}</div></div></div></div>`;
+h+=`<div class="p-sec"><div class="p-st">Over / Under</div>`;
+[['o05','u05','0.5'],['o15','u15','1.5'],['o25','u25','2.5'],['o35','u35','3.5']].forEach(([ok,uk,ln])=>{h+=`<div style="font-size:8px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:2px;margin-top:4px">Over ${ln} / Under ${ln}</div><div class="pg g2" style="margin-bottom:4px"><div class="pi"><div class="lb">Over ${ln}</div><div class="vl a">${tp(r[ok]).toFixed(1)}%</div><div class="od">${(1/r[ok]).toFixed(2)}</div></div><div class="pi"><div class="lb">Under ${ln}</div><div class="vl d">${tp(r[uk]).toFixed(1)}%</div><div class="od">${(1/r[uk]).toFixed(2)}</div></div></div>`;});
+h+=`</div>`;
+h+=`<div class="p-sec"><div class="p-st">Both Teams To Score</div><div class="pg g2"><div class="pi"><div class="lb">BTTS Yes</div><div class="vl a">${tp(r.by).toFixed(1)}%</div><div class="od">${(1/r.by).toFixed(2)}</div></div><div class="pi"><div class="lb">BTTS No</div><div class="vl d">${tp(r.bn).toFixed(1)}%</div><div class="od">${(1/r.bn).toFixed(2)}</div></div></div></div>`;
+let t5='';r.top5.forEach((sc,i)=>{const it=i===0;t5+=`<div class="tsi ${it?'top':''}"><div class="tsr">${it?'👑':'#'+(i+1)}</div><div class="tss">${sc.score}</div><div class="tsp">${sc.pct.toFixed(1)}%</div><div class="tso">${(1/sc.prob).toFixed(2)}</div></div>`;});
+h+=`<div class="p-sec"><div class="p-st">Top 5 Scores</div>${t5}</div>`;
+let mh=`<div></div>`;for(let x=0;x<=r.mg;x++)mh+=`<div class="mh2">${x}</div>`;let ci=0;for(let ay=0;ay<=r.mg;ay++){mh+=`<div class="ml">${ay}</div>`;for(let hy=0;hy<=r.mg;hy++){mh+=`<div class="${r.cl[ci].c}">${r.cl[ci].t}</div>`;ci++}}
+h+=`<div class="p-sec"><div class="p-st">Score Matrix</div><div class="mw"><div class="mgrid">${mh}</div></div></div>`;return h;
+},
+_renderRedCards(prefix,homeRC,awayRC,onChange){return`<div class="opt-group"><div class="opt-group-title">🟥 Red Cards Impact</div>
+<div class="redcard-row ${homeRC>0?'red-active':''}"><div class="redcard-label">Home</div><div class="redcard-controls"><button class="rc-btn red" onclick="${onChange}('home',-1)">🟥</button><div class="rc-count">${homeRC}</div><button class="rc-btn" onclick="${onChange}('home',1)" style="font-size:12px;color:var(--text3)">✕</button></div><div class="redcard-impact">${homeRC>0?`-${homeRC*35}% xG`:''}</div></div>
+<div class="redcard-row ${awayRC>0?'red-active':''}"><div class="redcard-label">Away</div><div class="redcard-controls"><button class="rc-btn red" onclick="${onChange}('away',-1)">🟥</button><div class="rc-count">${awayRC}</div><button class="rc-btn" onclick="${onChange}('away',1)" style="font-size:12px;color:var(--text3)">✕</button></div><div class="redcard-impact">${awayRC>0?`-${awayRC*35}% xG`:''}</div></div>
+<div style="font-size:8px;color:var(--text3);margin-top:4px;text-align:center">Each red card reduces team xG by ~35%</div></div>`;
+},
+
+vP(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">⚽</div><div><div class="g-ttl">Poisson Predictor</div><div class="g-sub">Live probabilities & Score Matrix</div></div></div>
+<div class="p-sec"><div class="p-st">Live Match Engine</div>
+<div class="tgl-row"><div class="tgl-info"><div class="tgl-ic">🔴</div><div><div class="tgl-tx">Live Mode</div><div class="tgl-ds">Enable in-play calculations</div></div></div><div class="sw" id="p-sw" onclick="app.togP()"></div></div>
+<div class="score-row"><div><button class="sc-btn" onclick="app.adjS('h',-1)">−</button></div><div class="score-val" id="p-sh">0</div><div><button class="sc-btn" onclick="app.adjS('h',1)">+</button></div><div class="sc-vs">vs</div><div><button class="sc-btn" onclick="app.adjS('a',-1)">−</button></div><div class="score-val" id="p-sa">0</div><div><button class="sc-btn" onclick="app.adjS('a',1)">+</button></div></div>
+<div style="margin-bottom:8px"><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px">Minute: <span id="p-mn" style="color:var(--accent);font-weight:700">0'</span></label><input type="range" id="p-rng" value="0" min="0" max="90" oninput="app.updMn(this.value)"></div></div>
+<div class="p-sec"><div class="p-st">Expected Goals</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Home xG</label><input type="number" id="p-hx" class="inp inp-sm" value="1.50" step="0.01" oninput="app.calcP()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Away xG</label><input type="number" id="p-ax" class="inp inp-sm" value="1.10" step="0.01" oninput="app.calcP()"></div></div></div>
+<div id="p-rc"></div><div id="p-res"></div></div>`;},
+iP(){this.ps={hx:1.5,ax:1.1,sc:{h:0,a:0},mn:0,lv:false,homeRC:0,awayRC:0};this.calcP()},
+togP(){this.ps.lv=!this.ps.lv;document.getElementById('p-sw').classList.toggle('on',this.ps.lv);this.calcP()},
+adjS(t,d){this.ps.sc[t]=Math.max(0,this.ps.sc[t]+d);document.getElementById(`p-s${t}`).textContent=this.ps.sc[t];this.calcP()},
+updMn(v){this.ps.mn=parseInt(v)||0;document.getElementById('p-mn').textContent=this.ps.mn+"'";this.calcP()},
+calcP(){const s=this.ps;const r=this._pe(parseFloat(document.getElementById('p-hx').value)||0,parseFloat(document.getElementById('p-ax').value)||0,s.mn,s.sc.h,s.sc.a,s.lv,s.homeRC,s.awayRC);const rcEl=document.getElementById('p-rc');if(rcEl)rcEl.innerHTML=this._renderRedCards('p',s.homeRC,s.awayRC,'app._rcP');document.getElementById('p-res').innerHTML=this._rP(r,s,"app._pkSel",null);},
+_rcP(team,delta){if(delta<0){this.ps[team==='home'?'homeRC':'awayRC']=Math.max(0,this.ps[team==='home'?'homeRC':'awayRC']+delta)}else{this.ps[team==='home'?'homeRC':'awayRC']++;}this.calcP()},
+
+vSim(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic" style="background:linear-gradient(135deg,rgba(0,255,136,.1),rgba(0,204,106,.04));border-color:rgba(0,255,136,.15)">🎬</div><div><div class="g-ttl">Match Simulator <span style="font-size:8px;font-weight:800;color:var(--cyan);vertical-align:middle;margin-left:3px">NEW</span></div><div class="g-sub">10,000 Monte Carlo simulations</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Pre-Match xG</div><div class="sec-row"><div class="inp-group"><label>Home xG</label><input type="number" id="sim-hx" class="inp inp-sm" value="1.50" step="0.01"></div><div class="inp-group"><label>Away xG</label><input type="number" id="sim-ax" class="inp inp-sm" value="1.10" step="0.01"></div></div></div>
+<div class="sec" style="text-align:center"><button class="ctbtn" id="sim-run-btn" onclick="app.runSimulations()" style="max-width:280px;margin:0 auto">▶ Run 10,000 Simulations</button></div>
+<div id="sim-progress-container" style="display:none"><div class="sim-status" id="sim-status">Running simulations...</div><div class="sim-progress"><div class="sim-progress-fill" id="sim-progress-fill" style="width:0%"></div></div></div>
+<div id="sim-results-container"></div></div>`;},
+iSim(){},
+runSimulations(){
+const hx=parseFloat(document.getElementById('sim-hx').value)||1.5;
+const ax=parseFloat(document.getElementById('sim-ax').value)||1.1;
+const sims=10000;
+const progContainer=document.getElementById('sim-progress-container');
+const progFill=document.getElementById('sim-progress-fill');
+const statusEl=document.getElementById('sim-status');
+const resultsContainer=document.getElementById('sim-results-container');
+progContainer.style.display='block';
+resultsContainer.innerHTML='';
+const btn=document.getElementById('sim-run-btn');
+if(btn){btn.disabled=true;btn.textContent='⏳ Running...';}
+
+let homeWins=0,draws=0,awayWins=0;
+let dc1x=0,dc12=0,dcx2=0;
+let o05=0,u05=0,o15=0,u15=0,o25=0,u25=0,o35=0,u35=0;
+let bttsYes=0,bttsNo=0;
+let totalHomeGoals=0,totalAwayGoals=0;
+let scoreCounts={};
+
+const batchSize=1000;
+let done=0;
+
+function runBatch(){
+const end=Math.min(done+batchSize,sims);
+for(let i=done;i<end;i++){
+let hg=0,ag=0;
+for(let m=0;m<90;m++){
+if(Math.random()<hx/90)hg++;
+if(Math.random()<ax/90)ag++;
+}
+totalHomeGoals+=hg;totalAwayGoals+=ag;
+const sk=hg+'-'+ag;scoreCounts[sk]=(scoreCounts[sk]||0)+1;
+
+if(hg>ag)homeWins++;
+else if(hg===ag)draws++;
+else awayWins++;
+
+if(hg>=ag)dc1x++;
+if(hg>0||ag>0)dc12++;
+if(ag>=hg)dcx2++;
+
+if(hg+ag>0)o05++;else u05++;
+if(hg+ag>1)o15++;else u15++;
+if(hg+ag>2)o25++;else u25++;
+if(hg+ag>3)o35++;else u35++;
+if(hg>=1&&ag>=1)bttsYes++;else bttsNo++;
+}
+done=end;
+const pct=(done/sims)*100;
+progFill.style.width=pct+'%';
+statusEl.textContent=`${done.toLocaleString()} / ${sims.toLocaleString()} (${pct.toFixed(1)}%)`;
+if(done<sims){requestAnimationFrame(runBatch);}
+else{
+progContainer.style.display='none';
+if(btn){btn.disabled=false;btn.textContent='▶ Run 10,000 Simulations';}
+app.displaySimResults({homeWins,draws,awayWins,dc1x,dc12,dcx2,o05,u05,o15,u15,o25,u25,o35,u35,bttsYes,bttsNo,totalHomeGoals,totalAwayGoals,scoreCounts,sims,hx,ax});
+}
+}
+requestAnimationFrame(runBatch);
+},
+displaySimResults(r){
+const c=document.getElementById('sim-results-container');
+const sims=r.sims;
+const hwPct=(r.homeWins/sims*100);
+const drPct=(r.draws/sims*100);
+const awPct=(r.awayWins/sims*100);
+const avgHG=r.totalHomeGoals/sims;
+const avgAG=r.totalAwayGoals/sims;
+const top5=Object.entries(r.scoreCounts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+let html=`<div class="sim-scoreboard finished">
+<div class="sim-time">✓ ${sims.toLocaleString()} Simulations Complete</div>
+<div class="sim-stats-grid">
+<div class="sim-stat"><div class="sim-stat-label">Avg Home Goals</div><div class="sim-stat-val a">${avgHG.toFixed(2)}</div></div>
+<div class="sim-stat"><div class="sim-stat-label">Avg Away Goals</div><div class="sim-stat-val a">${avgAG.toFixed(2)}</div></div>
+<div class="sim-stat"><div class="sim-stat-label">Avg Total Goals</div><div class="sim-stat-val a">${(avgHG+avgAG).toFixed(2)}</div></div>
+<div class="sim-stat"><div class="sim-stat-label">Simulations</div><div class="sim-stat-val a">${sims.toLocaleString()}</div></div>
+</div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">1X2 — Full Match Result</div>
+<div class="sim-market-item"><span class="sim-market-name">Home Win (1)</span><span class="sim-market-odds">${hwPct.toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.homeWins).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">Draw (X)</span><span class="sim-market-odds">${drPct.toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.draws).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">Away Win (2)</span><span class="sim-market-odds">${awPct.toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.awayWins).toFixed(2)}</span></div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">Double Chance</div>
+<div class="sim-market-item"><span class="sim-market-name">1X (Home or Draw)</span><span class="sim-market-odds">${(r.dc1x/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.dc1x).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">12 (Home or Away)</span><span class="sim-market-odds">${(r.dc12/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.dc12).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">X2 (Draw or Away)</span><span class="sim-market-odds">${(r.dcx2/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.dcx2).toFixed(2)}</span></div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">Over/Under 0.5 Goals</div>
+<div class="sim-market-item"><span class="sim-market-name">Over 0.5</span><span class="sim-market-odds">${(r.o05/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.o05).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">Under 0.5</span><span class="sim-market-odds">${(r.u05/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.u05).toFixed(2)}</span></div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">Over/Under 1.5 Goals</div>
+<div class="sim-market-item"><span class="sim-market-name">Over 1.5</span><span class="sim-market-odds">${(r.o15/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.o15).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">Under 1.5</span><span class="sim-market-odds">${(r.u15/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.u15).toFixed(2)}</span></div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">Over/Under 2.5 Goals</div>
+<div class="sim-market-item"><span class="sim-market-name">Over 2.5</span><span class="sim-market-odds">${(r.o25/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.o25).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">Under 2.5</span><span class="sim-market-odds">${(r.u25/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.u25).toFixed(2)}</span></div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">Over/Under 3.5 Goals</div>
+<div class="sim-market-item"><span class="sim-market-name">Over 3.5</span><span class="sim-market-odds">${(r.o35/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.o35).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">Under 3.5</span><span class="sim-market-odds">${(r.u35/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.u35).toFixed(2)}</span></div></div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">BTTS — Both Teams To Score</div>
+<div class="sim-market-item"><span class="sim-market-name">BTTS Yes</span><span class="sim-market-odds">${(r.bttsYes/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.bttsYes).toFixed(2)}</span></div>
+<div class="sim-market-item"><span class="sim-market-name">BTTS No</span><span class="sim-market-odds">${(r.bttsNo/sims*100).toFixed(1)}%</span><span class="sim-market-prob">${(sims/r.bttsNo).toFixed(2)}</span></div></div>`;
+
+let recs='';
+if(hwPct>50)recs+=`<div class="sim-rec-item"><span class="sim-rec-icon">🔥</span><span class="sim-rec-text">Home Win — Strong probability above 50%</span><span class="sim-rec-value">${hwPct.toFixed(1)}%</span></div>`;
+if(r.o25/sims*100>55)recs+=`<div class="sim-rec-item"><span class="sim-rec-icon">⚽</span><span class="sim-rec-text">Over 2.5 Goals — High scoring match expected</span><span class="sim-rec-value">${(r.o25/sims*100).toFixed(1)}%</span></div>`;
+if(r.bttsYes/sims*100>50)recs+=`<div class="sim-rec-item"><span class="sim-rec-icon">🎯</span><span class="sim-rec-text">BTTS Yes — Both teams likely to score</span><span class="sim-rec-value">${(r.bttsYes/sims*100).toFixed(1)}%</span></div>`;
+if(r.u25/sims*100>60)recs+=`<div class="sim-rec-item"><span class="sim-rec-icon">🔒</span><span class="sim-rec-text">Under 2.5 Goals — Low scoring expected</div><span class="sim-rec-value">${(r.u25/sims*100).toFixed(1)}%</span></div>`;
+if(top5[0])recs+=`<div class="sim-rec-item"><span class="sim-rec-icon">🎯</span><span class="sim-rec-text">Most likely score: ${top5[0][0]}</span><span class="sim-rec-value">${(top5[0][1]/sims*100).toFixed(1)}%</span></div>`;
+if(hwPct<40&&awPct<40)recs+=`<div class="sim-rec-item"><span class="sim-rec-icon">🤝</span><span class="sim-rec-text">Draw likely — Evenly matched teams</span><span class="sim-rec-value">${drPct.toFixed(1)}%</span></div>`;
+if(!recs)recs=`<div class="sim-rec-item"><span class="sim-rec-icon">📊</span><span class="sim-rec-text">No strong betting value detected — results are balanced</span><span class="sim-rec-value">N/A</span></div>`;
+
+html+=`<div class="sim-recommendations"><div class="sim-rec-title">Betting Recommendations</div>${recs}</div>`;
+
+html+=`<div class="sim-markets"><div class="sim-markets-title">Top 5 Most Likely Final Scores</div>`;
+top5.forEach((sc,i)=>{
+const pct=(sc[1]/sims*100).toFixed(1);
+const odds=(sims/sc[1]).toFixed(2);
+html+=`<div class="sim-market-item"><span class="sim-market-name">#${i+1} Score ${sc[0]}</span><span class="sim-market-odds">${pct}%</span><span class="sim-market-prob">${odds}</span></div>`;
+});
+html+=`</div>`;
+
+c.innerHTML=html;
+},
+
+vPK(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic" style="background:linear-gradient(135deg,rgba(0,255,136,.1),rgba(0,204,106,.04));border-color:rgba(0,255,136,.15)">🎯</div><div><div class="g-ttl">Poisson → Kelly <span style="font-size:8px;font-weight:800;color:var(--accent);vertical-align:middle;margin-left:3px">VIP</span></div><div class="g-sub">AI-Fused Models + Kelly Criterion</div></div></div>
+<div class="pipe" id="pk-pipe"></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Bankroll</div><div class="inp-wrap"><span class="px">$</span><input type="number" id="pk-bk" class="inp" style="padding-left:4px" value="1000" oninput="app._pkRun()"></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Match Engine (Auto-Recalculates)</div><div class="tgl-row"><div class="tgl-info"><div class="tgl-ic">🔴</div><div><div class="tgl-tx">Live Mode</div><div class="tgl-ds">Enable in-play calculations</div></div></div><div class="sw" id="pk-sw" onclick="app._pkTL()"></div></div>
+<div class="score-row"><div><button class="sc-btn" onclick="app._pkAS('h',-1)">−</button></div><div class="score-val" id="pk-sh">0</div><div><button class="sc-btn" onclick="app._pkAS('h',1)">+</button></div><div class="sc-vs">vs</div><div><button class="sc-btn" onclick="app._pkAS('a',-1)">−</button></div><div class="score-val" id="pk-sa">0</div><div><button class="sc-btn" onclick="app._pkAS('a',1)">+</button></div></div>
+<div style="margin-bottom:8px"><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px">Minute: <span id="pk-mn" style="color:var(--accent);font-weight:700">0'</span></label><input type="range" id="pk-rng" value="0" min="0" max="90" oninput="app._pkMn(this.value)"></div>
+<div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Home xG</label><input type="number" id="pk-hx" class="inp inp-sm" value="1.50" step="0.01" oninput="app._pkRun()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Away xG</label><input type="number" id="pk-ax" class="inp inp-sm" value="1.10" step="0.01" oninput="app._pkRun()"></div></div></div>
+<div id="pk-rc"></div><div id="pk-p-res"></div><div class="div"><div class="ln"></div><div class="tx">📝 Bookmaker Odds & Kelly</div><div class="ln"></div></div>
+<div class="sec" id="pk-os" style="display:none"><div class="sec-lbl"><span class="n">3</span> Bookmaker Odds</div><div id="pk-banner"></div><div class="tabs" id="pk-fmt"><div class="tab" onclick="app._pkFmt('american',this)">American</div><div class="tab active" onclick="app._pkFmt('decimal',this)">Decimal</div></div><div class="oc"><div class="occ"><div class="ol">📝 Bookmaker</div><input type="text" id="pk-bo" class="bki" value="2.10" oninput="app._pkK()"></div><div class="occ"><div class="ol">📊 Fair (Poisson)</div><div class="ov" id="pk-fv">-</div><div class="os2" id="pk-fs">-</div></div></div></div>
+<div class="sec" id="pk-rs" style="display:none"><div class="sec-lbl"><span class="n">4</span> Risk Tolerance</div>
+<div class="rrow"><div class="rbtn" onclick="app._pkFr(.25,this)"><div class="rl">Safe</div><div class="rv">0.25x</div></div><div class="rbtn act" onclick="app._pkFr(.5,this)"><div class="rl">Standard</div><div class="rv">0.50x</div></div><div class="rbtn" onclick="app._pkFr(1,this)"><div class="rl">Aggressive</div><div class="rv">1.00x</div></div></div>
+<div class="sr"><span class="slbl">0.1x</span><div class="strk"><input type="range" id="pk-sl" min="10" max="100" value="50" oninput="app._pkSl(this.value)" style="flex:1"></div><div class="sv2" id="pk-sv">0.50x</div></div>
+<div class="slbls"><span>Conservative</span><span>Full Kelly</span></div>
+<div class="ib" style="margin-top:10px"><div class="it">Poisson probability feeds directly into Kelly.</div></div></div>
+<div id="pk-k-res"></div></div>`;},
+_pkRun(){const s=this.pk;s.bk=parseFloat(document.getElementById('pk-bk').value)||1000;const hx=parseFloat(document.getElementById('pk-hx').value)||0,ax=parseFloat(document.getElementById('pk-ax').value)||0;const r=this._pe(hx,ax,s.mn,s.sc.h,s.sc.a,s.lv,s.homeRC,s.awayRC);const mkts=this._mkts(r);s.cr={mkts,...r};const pr=document.getElementById('pk-p-res');if(pr)pr.innerHTML=this._rP(r,s,"app._pkSel",s.sm?s.sm.id:null);const rcEl=document.getElementById('pk-rc');if(rcEl)rcEl.innerHTML=this._renderRedCards('pk',s.homeRC,s.awayRC,'app._rcPK');if(s.sm){const fresh=mkts.find(m=>m.id===s.sm.id);if(fresh){s.sm.p=fresh.p;s.sm.f=fresh.f}const fv=document.getElementById('pk-fv');if(fv)fv.textContent=s.sm.f.toFixed(2);const fs=document.getElementById('pk-fs');if(fs)fs.textContent='Prob: '+r.tp(s.sm.p).toFixed(2)+'%';}this._pkPipe();this._pkK();},
+_pkTL(){const s=this.pk;s.lv=!s.lv;document.getElementById('pk-sw').classList.toggle('on',s.lv);this._pkRun()},
+_pkAS(t,d){this.pk.sc[t]=Math.max(0,this.pk.sc[t]+d);document.getElementById(`pk-s${t}`).textContent=this.pk.sc[t];this._pkRun()},
+_pkMn(v){this.pk.mn=parseInt(v)||0;document.getElementById('pk-mn').textContent=this.pk.mn+"'";this._pkRun()},
+_rcPK(team,delta){const s=this.pk;if(delta<0){if(team==='home')s.homeRC=Math.max(0,s.homeRC-1);else s.awayRC=Math.max(0,s.awayRC-1)}else{if(team==='home')s.homeRC++;else s.awayRC++}this._pkRun()},
+_pkSel(id){const s=this.pk;if(s.sm&&s.sm.id===id){s.sm=null;document.getElementById('pk-os').style.display='none';document.getElementById('pk-rs').style.display='none';document.getElementById('pk-k-res').innerHTML='';}else{const m=s.cr?s.cr.mkts.find(x=>x.id===id):null;if(m){s.sm={id:m.id,icon:m.icon,name:m.name,desc:m.desc,p:m.p,f:m.f};s.bo=Math.round(m.f*100)/100}document.getElementById('pk-os').style.display='block';document.getElementById('pk-rs').style.display='block';const tp=s.cr?s.cr.tp:(v=>Math.min(100,Math.max(0,v*100)));document.getElementById('pk-banner').innerHTML=`<div class="sb"><div class="sbl"><div class="sbi">${s.sm.icon}</div><div><div class="sbn">${s.sm.name}</div><div class="sbd">Fair: ${s.sm.f.toFixed(2)} | Poisson: ${tp(s.sm.p).toFixed(2)}%</div></div></div></div>`;document.getElementById('pk-fv').textContent=s.sm.f.toFixed(2);document.getElementById('pk-fs').textContent='Probability: '+tp(s.sm.p).toFixed(2)+'%';const bi=document.getElementById('pk-bo');if(bi)bi.value=s.kf2==='decimal'?s.bo.toFixed(2):(s.bo>=2?'+'+Math.round((s.bo-1)*100):'-'+Math.round(100/(s.bo-1)));}this._pkRun();},
+_pkFmt(fmt,el){this.pk.kf2=fmt;document.querySelectorAll('#pk-fmt .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');const bi=document.getElementById('pk-bo');if(!bi)return;const fo=this.pk.sm?this.pk.sm.f:2.1;bi.value=fmt==='decimal'?fo.toFixed(2):(fo>=2?'+'+Math.round((fo-1)*100):'-'+Math.round(100/(fo-1)));this._pkK()},
+_pkFr(f,el){this.pk.kf=f;document.querySelectorAll('#pk-rs .rbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');const sl=document.getElementById('pk-sl');if(sl)sl.value=Math.round(f*100);const sv=document.getElementById('pk-sv');if(sv)sv.textContent=f.toFixed(2)+'x';this._pkK()},
+_pkSl(v){const f=parseInt(v)/100;this.pk.kf=f;document.getElementById('pk-sv').textContent=f.toFixed(2)+'x';document.querySelectorAll('#pk-rs .rbtn').forEach(b=>b.classList.remove('active'));if(f<=.3)document.querySelectorAll('#pk-rs .rbtn')[0].classList.add('active');else if(f<=.6)document.querySelectorAll('#pk-rs .rbtn')[1].classList.add('active');else document.querySelectorAll('#pk-rs .rbtn')[2].classList.add('active');this._pkK()},
+_pkPipe(){const s=this.pk,has=!!s.sm,el=document.getElementById('pk-pipe');if(!el)return;el.innerHTML=`<div class="pst dn">📊 Poisson</div><div class="pa2">→</div><div class="pst dn">🎯 ${has?s.sm.name:'Market'}</div><div class="pa2">→</div><div class="pst ${has?'dn':'wt'}">💰 Book</div><div class="pa2">→</div><div class="pst ${has?'dn':'wt'}">📈 Kelly</div><div class="pa2">→</div><div class="pst ${has?'dn':'wt'}">💵 Stake</div>`},
+_pkK(){const s=this.pk;if(!s.sm){document.getElementById('pk-k-res').innerHTML='';return}const bi=document.getElementById('pk-bo');if(!bi)return;const raw=bi.value.trim();let bk;if(s.kf2==='decimal')bk=parseFloat(raw);else{const am=parseFloat(raw.replace('+',''));bk=am>0?(am/100)+1:(100/Math.abs(am))+1}if(isNaN(bk)||bk<=1){document.getElementById('pk-k-res').innerHTML=`<div style="text-align:center;padding:24px;color:var(--text3)"><div style="font-size:24px;margin-bottom:4px">⚠️</div><div style="font-size:11px;font-weight:600;color:var(--text2)">Enter valid bookmaker odds</div></div>`;return}const tp=s.sm.p,fo=s.sm.f,bp=1/bk,q=1-tp,kf=((tp*(bk-1)-q)/(bk-1)),ka=Math.max(0,kf*s.kf),stk=s.bk*ka,ev=(tp*(bk-1))-q,edge=ev*100,roi=(tp*bk-1)*100,pos=ev>0,pct=ka*100,dl=Math.floor(stk),ct=Math.round((stk-dl)*100).toString().padStart(2,'0'),bAm=bk>=2?'+'+Math.round((bk-1)*100):'-'+Math.round(100/(bk-1)),fAm=fo>=2?'+'+Math.round((fo-1)*100):'-'+Math.round(100/(fo-1)),edgePct=Math.min(100,Math.max(0,(edge+20)/40*100)),proj10=s.bk*Math.pow(1+(roi/100*.1),10),proj50=s.bk*Math.pow(1+(roi/100*.1),50),proj100=s.bk*Math.pow(1+(roi/100*.1),100);document.getElementById('pk-k-res').innerHTML=`<div class="wb ${pos?'pos':'neg'}"><div class="wh"><div class="wt2">Optimal Wager</div><div class="wbdg ${pos?'pos':'neg'}">${pos?'+EV DETECTED':'NO EDGE'}</div></div><div class="wa2"><div><div class="wlab">Bet Amount</div><div class="wval ${pos?'':'neg'}">$${dl}<span class="ct">.${ct}</span></div></div><div class="wcpy" onclick="navigator.clipboard.writeText('${dl}.${ct}')">📋 Copy</div></div><div class="wbar"><div class="wf ${pos?'pos':'neg'}" style="width:${Math.min(pct,100)}%"></div></div><div class="wmeta"><span style="display:flex;align-items:center;gap:4px"><span style="font-size:11px">${pos?'🟢':'🔴'}</span><span class="pct" style="color:${pos?'var(--accent)':'var(--danger)'}">${pct.toFixed(2)}% of Bankroll</span></span><span class="frac">${s.kf}x Kelly</span></div><div class="scards"><div class="scard"><div class="sl">Expected Value</div><div class="sv ${pos?'':'dng'}">${pos?'+':''}${edge.toFixed(2)}%</div></div><div class="scard"><div class="sl">True Win Prob.</div><div class="sv" style="color:var(--text)">${(tp*100).toFixed(2)}%</div></div></div><div class="vm"><div class="vmh"><div class="vml">Value Meter</div><div class="vmv" style="color:${pos?'var(--accent)':'var(--danger)'}">${pos?'+':''}${edge.toFixed(2)}% Edge</div></div><div class="vmb"><div class="vmf ${pos?'pos':'neg'}" style="width:${edgePct}%"></div></div><div class="vmlbls"><span>Fair Odds</span><span>Max Value</span></div></div><div class="bd"><div class="bdh"><div class="bdt">Full Breakdown</div><div class="bdbg">VIP</div></div><div class="bdr"><span class="bdl">Market</span><span class="bdv">${s.sm.name}</span></div><div class="bdr"><span class="bdl">Poisson Probability</span><span class="bdv a">${(tp*100).toFixed(2)}%</span></div><div class="bdr"><span class="bdl">Fair Odds (No-Vig)</span><span class="bdv">${fo.toFixed(2)} (${fAm})</span></div><div class="bdr"><span class="bdl">Bookmaker Odds</span><span class="bdv">${bk.toFixed(2)} (${bAm})</span></div><div class="bdr"><span class="bdl">Implied Book Prob.</span><span class="bdv">${(bp*100).toFixed(2)}%</span></div><div class="bdr"><span class="bdl">Edge</span><span class="bdv ${pos?'a':'d'}">${pos?'+':''}${edge.toFixed(2)}%</span></div><div class="bdr"><span class="bdl">ROI</span><span class="bdv ${roi>=0?'a':'d'}">${roi>=0?'+':''}${roi.toFixed(2)}%</span></div><div class="bdr"><span class="bdl">Kelly Fraction</span><span class="bdv">${s.kf}x</span></div><div class="bdr"><span class="bdl">Bankroll</span><span class="bdv">$${s.bk.toFixed(2)}</span></div><div class="bdr" style="border-top:1px solid var(--border);padding-top:6px;margin-top:2px"><span class="bdl" style="font-weight:700">Full Kelly Stake</span><span class="bdv">$${Math.max(0,s.bk*kf).toFixed(2)}</span></div><div class="bdr"><span class="bdl">Payout if Win</span><span class="bdv a">$${(stk*bk).toFixed(2)}</span></div><div class="bdr"><span class="bdl">Net Profit if Win</span><span class="bdv a">+$${(stk*(bk-1)).toFixed(2)}</span></div><div class="bdr"><span class="bdl">Loss if Lose</span><span class="bdv d">-$${stk.toFixed(2)}</span></div></div><div class="pb"><div class="pbt">📈 Bankroll Projection (${roi>=0?'Growth':'Decline'})</div><div class="pbg"><div class="pbi"><div class="pil">After 10 bets</div><div class="piv ${proj10>=s.bk?'':'d'}">$${proj10.toFixed(0)}</div></div><div class="pbi"><div class="pil">After 50 bets</div><div class="piv ${proj50>=s.bk?'':'d'}">$${proj50.toFixed(0)}</div></div><div class="pbi"><div class="pil">After 100 bets</div><div class="piv ${proj100>=s.bk?'':'d'}">$${proj100.toFixed(0)}</div></div></div></div></div>`;},
+iPK(){const s=this.pk;s.hx=1.5;s.ax=1.1;s.sc={h:0,a:0};s.mn=0;s.lv=false;s.bk=1000;s.kf=.5;s.kf2='decimal';s.sm=null;s.bo=2;s.cr=null;s.homeRC=0;s.awayRC=0;this._pkRun()},
+
+vA(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🔀</div><div><div class="g-ttl">Arbitrage Calculator</div><div class="g-sub">Auto risk-free profit finder</div></div></div>
+<div class="tabs" id="a-fmt"><div class="tab active" onclick="app.sAF('decimal',this)">Decimal</div><div class="tab" onclick="app.sAF('american',this)">American</div></div>
+<div class="tabs" id="a-mode"><div class="tab active" onclick="app.sAM('total',this)">Total Invest</div><div class="tab" onclick="app.sAM('fix1',this)">Fix Bet 1</div><div class="tab" onclick="app.sAM('fix2',this)">Fix Bet 2</div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Investment</div><div id="a-inv"><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Total Investment ($)</label><div class="inp-wrap"><span class="px">$</span><input type="number" id="a-amt" class="inp" style="padding-left:4px" value="500" oninput="app.cA()"></div></div><div id="a-fix" class="hidden"><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Stake for Outcome 1 ($)</label><div class="inp-wrap"><span class="px">$</span><input type="number" id="a-fix1" class="inp" style="padding-left:4px" value="500" oninput="app.cA()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Outcome 1 Odds</div><input type="text" id="a-o1" class="inp inp-sm" value="2.00" oninput="app.calcArbOdds()" onblur="app.cA()"></div>
+<div class="sec"><div class="sec-lbl"><span class="n">3</span> Outcome 2 Odds</div><input type="text" id="a-o2" class="inp inp-sm" value="" oninput="app.cA()" placeholder="Auto-calculated..."></div>
+<div id="arb-auto-info" class="arb-auto-info" style="display:none"><div class="arb-auto-label">Auto-Calculated Minimum Odds</div><div class="arb-auto-value" id="arb-auto-odds">-</div><div class="arb-auto-sub">Minimum odds needed for arb opportunity</div></div>
+<div class="tgl-row"><div class="tgl-info"><div class="tgl-ic">👁</div><div><div class="tgl-tx">Stealth Mode</div><div class="tgl-ds">Round stakes to nearest $1</div></div></div><div class="sw" id="a-sw" onclick="this.classList.toggle('on');app.cA()"></div></div>
+<div id="a-res"></div></div>`;},
+iA(){this.am='total';this.af='decimal';this.cA()},
+sAF(f,el){this.af=f;document.querySelectorAll('#a-fmt .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');const o1=document.getElementById('a-o1'),o2=document.getElementById('a-o2');if(f==='decimal'){o1.value='2.00';o2.value='';}else{o1.value='+100';o2.value='';}this.calcArbOdds();},
+sAM(m,el){this.am=m;document.querySelectorAll('#a-mode .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.getElementById('a-inv').classList.toggle('hidden',m!=='total');document.getElementById('a-fix').classList.toggle('hidden',m==='total');this.cA()},
+calcArbOdds(){const o1Raw=document.getElementById('a-o1').value;let o1;if(this.af==='decimal')o1=parseFloat(o1Raw);else{const n=parseFloat(o1Raw.replace('+',''));o1=n>0?(n/100)+1:(100/Math.abs(n))+1;}if(isNaN(o1)||o1<=1){document.getElementById('a-res').innerHTML='';return}const minO2=1/(1-1/o1),suggestedO2=minO2*1.02,o2El=document.getElementById('a-o2');if(!o2El.value||o2El.value===''){if(this.af==='decimal')o2El.value=suggestedO2.toFixed(2);else{const am=suggestedO2>=2?'+'+Math.round((suggestedO2-1)*100):'-'+Math.round(100/(suggestedO2-1));o2El.value=am;}}const infoEl=document.getElementById('arb-auto-info');if(infoEl){infoEl.style.display='block';const oddsEl=document.getElementById('arb-auto-odds');if(oddsEl)oddsEl.textContent=this.af==='decimal'?minO2.toFixed(2):'Min: '+minO2.toFixed(2);}this.cA();},
+cA(){const isT=this.am==='total',s=isT?(parseFloat(document.getElementById('a-amt').value)||0):0,fix=isT?0:(parseFloat(document.getElementById('a-fix1').value)||0),o1Raw=document.getElementById('a-o1').value,o2Raw=document.getElementById('a-o2').value;if(!o1Raw||!o2Raw)return;let o1,o2;if(this.af==='decimal'){o1=parseFloat(o1Raw);o2=parseFloat(o2Raw);}else{const n1=parseFloat(o1Raw.replace('+',''));o1=n1>0?(n1/100)+1:(100/Math.abs(n1))+1;const n2=parseFloat(o2Raw.replace('+',''));o2=n2>0?(n2/100)+1:(100/Math.abs(n2))+1;}if(isNaN(o1)||isNaN(o2)||o1<=1||o2<=1)return;const i1=1/o1,i2=1/o2,t=i1+i2,isArb=t<1;let sa,sb;if(isT){sa=(s*i1)/t;sb=(s*i2)/t;}else if(this.am==='fix1'){sa=fix;sb=(sa*o1)/o2;}else{sb=fix;sa=(sb*o2)/o1;}if(document.getElementById('a-sw').classList.contains('on')){sa=Math.round(sa);sb=Math.round(sb);}const po=sa*o1,pr=po-(sa+sb),inv=sa+sb,roi=inv>0?(pr/inv)*100:0;document.getElementById('a-res').innerHTML=isArb&&pr>=0?`<div class="rb"><div style="display:flex;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)"><span class="rlab">Arbitrage Found</span><span style="font-size:8px;font-weight:700;color:var(--accent);background:var(--accent-dim);padding:1px 4px;border-radius:2px">GUARANTEED</span></div><div class="sec-row" style="margin-bottom:8px"><div class="scard"><div class="sl">Bet 1</div><div class="sv" style="color:var(--text);font-size:15px">$${sa.toFixed(2)}</div><div style="font-size:9px;color:var(--accent);margin-top:2px">+$${pr.toFixed(2)}</div></div><div class="scard"><div class="sl">Bet 2</div><div class="sv" style="color:var(--text);font-size:15px">$${sb.toFixed(2)}</div><div style="font-size:9px;color:var(--accent);margin-top:2px">+$${pr.toFixed(2)}</div></div></div><div style="text-align:center;padding:10px;background:var(--accent-dim);border:1px solid rgba(0,255,136,.15);border-radius:var(--radius-sm)"><div style="font-size:8px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Net Profit</div><div style="font-size:24px;font-weight:900;color:var(--text);letter-spacing:-.5px">+$${pr.toFixed(2)}</div><div style="display:flex;justify-content:center;gap:16px;margin-top:4px;font-size:9px"><span style="color:var(--accent);font-weight:700">ROI: ${roi.toFixed(2)}%</span><span style="color:var(--text2)">Invested: $${inv.toFixed(2)}</span></div></div></div>`:`<div class="rb"><div style="text-align:center"><div style="font-size:28px;font-weight:900;color:var(--danger);letter-spacing:-.5px">NO ARB</div><div style="font-size:10px;color:var(--text2);margin-top:2px">Margin: ${((t-1)*100).toFixed(2)}%</div></div></div>`;},
+
+vDrawdown(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">📉</div><div><div class="g-ttl">Drawdown Analyzer <span style="font-size:8px;font-weight:800;color:var(--purple);vertical-align:middle;margin-left:3px">NEW</span></div><div class="g-sub">Risk & recovery calculator</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Bankroll & Strategy</div><div class="sec-row g3"><div class="inp-group"><label>Bankroll ($)</label><input type="number" id="dd-bk" class="inp inp-sm" value="1000" oninput="app.calcDrawdown()"></div><div class="inp-group"><label>Win Rate (%)</label><input type="number" id="dd-wr" class="inp inp-sm" value="55" oninput="app.calcDrawdown()"></div><div class="inp-group"><label>Avg Odds</label><input type="number" id="dd-od" class="inp inp-sm" value="2.00" step="0.01" oninput="app.calcDrawdown()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Risk Parameters</div><div class="sec-row"><div class="inp-group"><label>Max Drawdown (%)</label><input type="number" id="dd-max" class="inp inp-sm" value="30" oninput="app.calcDrawdown()"></div><div class="inp-group"><label>Kelly Fraction</label><input type="number" id="dd-kf" class="inp inp-sm" value="0.5" step="0.05" oninput="app.calcDrawdown()"></div></div></div><div id="dd-res"></div></div>`;},
+calcDrawdown(){const bk=parseFloat(document.getElementById('dd-bk').value)||1000,wr=parseFloat(document.getElementById('dd-wr').value)/100||.55,od=parseFloat(document.getElementById('dd-od').value)||2,maxDD=parseFloat(document.getElementById('dd-max').value)/100||.3,kf=parseFloat(document.getElementById('dd-kf').value)||.5;if(wr<=0||wr>=1||od<=1)return;const kellyFull=((wr*(od-1)-(1-wr))/(od-1)),kellyAdj=kellyFull*kf,stake=bk*kellyAdj,expGrowth=Math.log(1+kellyAdj*(od-1))*wr+Math.log(1-kellyAdj)*(1-wr),sims=5000,bets=200;let ddHits=0;for(let sv=0;sv<sims;sv++){let cur=bk,peak=bk,hit=false;for(let i=0;i<bets;i++){const win=Math.random()<wr;cur+=win?stake*kellyAdj*(od-1):-stake*kellyAdj;if(cur>peak)peak=cur;const dd=(peak-cur)/peak;if(dd>maxDD)hit=true;}if(hit)ddHits++;}const ddProb=(ddHits/sims)*100,recoveryBets=expGrowth>0?Math.ceil(Math.log(1/(1-maxDD))/expGrowth):'∞';const el=document.getElementById('dd-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">DD Probability</div><div style="font-size:20px;font-weight:900;color:${ddProb<30?'var(--accent)':ddProb<60?'var(--warning)':'var(--danger)'}">${ddProb.toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Expected Growth</div><div style="font-size:20px;font-weight:900;color:${expGrowth>0?'var(--accent)':'var(--danger)'}">${(expGrowth*100).toFixed(2)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Est. Recovery</div><div style="font-size:20px;font-weight:900;color:var(--gold)">${recoveryBets} bets</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Optimal Kelly</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${(kellyFull*100).toFixed(2)}%</div></div></div><div class="vm"><div class="vmh"><div class="vml">Drawdown Risk Level</div><div class="vmv" style="color:${ddProb<30?'var(--accent)':ddProb<60?'var(--warning)':'var(--danger)'}">${ddProb<30?'Low':ddProb<60?'Medium':'High'}</div></div><div class="vmb"><div class="vmf" style="width:${ddProb}%;background:${ddProb<30?'var(--accent)':ddProb<60?'var(--warning)':'var(--danger)'}"></div></div><div class="vmlbls"><span>Safe</span><span>Critical</span></div></div></div>`;},
+
+vLineShop(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic" style="background:linear-gradient(135deg,rgba(68,136,255,.1),rgba(50,100,200,.04));border-color:rgba(68,136,255,.15)">🔍</div><div><div class="g-ttl">Line Shopping <span style="font-size:8px;font-weight:800;color:var(--blue);vertical-align:middle;margin-left:3px">NEW</span></div><div class="g-sub">Multi-bookmaker comparator</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Market Odds (Decimal)</div><div class="sec-row"><div class="inp-group"><label>Book 1</label><input type="number" id="ls-1" class="inp inp-sm" value="2.00" step="0.01" oninput="app.calcLineShop()"></div><div class="inp-group"><label>Book 2</label><input type="number" id="ls-2" class="inp inp-sm" value="1.95" step="0.01" oninput="app.calcLineShop()"></div></div><div class="sec-row"><div class="inp-group"><label>Book 3</label><input type="number" id="ls-3" class="inp inp-sm" value="2.05" step="0.01" oninput="app.calcLineShop()"></div><div class="inp-group"><label>Book 4</label><input type="number" id="ls-4" class="inp inp-sm" value="1.90" step="0.01" oninput="app.calcLineShop()"></div></div><div class="sec-row"><div class="inp-group"><label>Book 5</label><input type="number" id="ls-5" class="inp inp-sm" value="1.98" step="0.01" oninput="app.calcLineShop()"></div><div class="inp-group"><label>Your Est. Fair Odds</label><input type="number" id="ls-fair" class="inp inp-sm" value="1.95" step="0.01" oninput="app.calcLineShop()"></div></div></div><div id="ls-res"></div></div>`;},
+calcLineShop(){const odds=[];for(let i=1;i<=5;i++){const v=parseFloat(document.getElementById(`ls-${i}`).value);if(v>1)odds.push(v);}const fair=parseFloat(document.getElementById('ls-fair').value)||1.95;if(odds.length===0||fair<=1)return;const bestOdds=Math.max(...odds),bestBook=odds.indexOf(bestOdds)+1,valueEdge=((1/fair)-(1/bestOdds))/(1/bestOdds)*100;let barsHTML='';odds.forEach((o,i)=>{const imp=1/o;const isBest=o===bestOdds;const barW=(imp*100)/1.5;barsHTML+=`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:9px;margin-bottom:2px"><span style="color:var(--text2)">Book #${i+1} @ ${o.toFixed(2)}</span><span style="color:${isBest?'var(--accent)':'var(--text3)'};font-weight:700">${isBest?'BEST VALUE':'Implied: '+(imp*100).toFixed(1)+'%'}</span></div><div style="height:6px;background:var(--border2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${barW}%;background:${isBest?'var(--accent)':'var(--text4)'};border-radius:3px"></div></div></div>`;});const el=document.getElementById('ls-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Best Odds</div><div style="font-size:22px;font-weight:900;color:var(--accent)">${bestOdds.toFixed(2)}</div><div style="font-size:9px;color:var(--text2)">Book #${bestBook}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Edge vs Fair</div><div style="font-size:22px;font-weight:900;color:${valueEdge>0?'var(--accent)':'var(--danger)'}">${valueEdge>0?'+':''}${valueEdge.toFixed(2)}%</div></div></div>${barsHTML}</div>`;},
+
+vProps(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic" style="background:linear-gradient(135deg,rgba(170,68,255,.1),rgba(130,50,200,.04));border-color:rgba(170,68,255,.15)">👤</div><div><div class="g-ttl">Player Props Calc <span style="font-size:8px;font-weight:800;color:var(--purple);vertical-align:middle;margin-left:3px">NEW</span></div><div class="g-sub">Player market probabilities</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Player Expected Value</div><div class="sec-row"><div class="inp-group"><label>Player Est. Rate</label><input type="number" id="pr-rate" class="inp inp-sm" value="0.35" step="0.01" oninput="app.calcProps()"></div><div class="inp-group"><label>Threshold (e.g., 0.5, 1.5)</label><input type="number" id="pr-thresh" class="inp inp-sm" value="0.5" step="0.5" oninput="app.calcProps()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Bookmaker Offer</div><div class="sec-row"><div class="inp-group"><label>Over Odds</label><input type="number" id="pr-over" class="inp inp-sm" value="1.85" step="0.01" oninput="app.calcProps()"></div><div class="inp-group"><label>Under Odds</label><input type="number" id="pr-under" class="inp inp-sm" value="1.95" step="0.01" oninput="app.calcProps()"></div></div></div><div id="pr-res"></div></div>`;},
+calcProps(){const rate=parseFloat(document.getElementById('pr-rate').value)||0.35,thresh=parseFloat(document.getElementById('pr-thresh').value)||0.5,overOd=parseFloat(document.getElementById('pr-over').value),underOd=parseFloat(document.getElementById('pr-under').value);if(!rate||rate<=0||!overOd||overOd<=1)return;const fact=n=>{if(n<=1)return 1;let r=1;for(let i=2;i<=n;i++)r*=i;return r},pois=(l,k)=>{if(l<=0)return k===0?1:0;return Math.pow(l,k)*Math.exp(-l)/fact(k)};let overProb=0;const threshold=Math.ceil(thresh);for(let k=threshold;k<=10;k++)overProb+=pois(rate,k);const underProb=1-overProb,fairOver=overProb>0?1/overProb:999,fairUnder=underProb>0?1/underProb:999,overEdge=((1/fairOver)-(1/overOd))/(1/overOd)*100,underEdge=((1/fairUnder)-(1/underOd))/(1/underOd)*100,bestVal=overEdge>underEdge?{side:'Over',od:overOd,edge:overEdge}:{side:'Under',od:underOd,edge:underEdge};const el=document.getElementById('pr-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Fair Over Odds</div><div style="font-size:20px;font-weight:900;color:${overEdge>0?'var(--accent)':'var(--text2)'}">${fairOver.toFixed(2)}</div><div style="font-size:9px;color:var(--text2)">${(overProb*100).toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Fair Under Odds</div><div style="font-size:20px;font-weight:900;color:${underEdge>0?'var(--accent)':'var(--text2)'}">${fairUnder.toFixed(2)}</div><div style="font-size:9px;color:var(--text2)">${(underProb*100).toFixed(1)}%</div></div></div><div class="vm"><div class="vmh"><div class="vml">Best Value</div><div class="vmv" style="color:${bestVal.edge>0?'var(--accent)':'var(--danger)'}">${bestVal.side} @ ${bestVal.od.toFixed(2)} (${bestVal.edge>0?'+':''}${bestVal.edge.toFixed(2)}%)</div></div><div class="vmb"><div class="vmf ${bestVal.edge>0?'pos':'neg'}" style="width:${Math.min(Math.abs(bestVal.edge)*3,100)}%"></div></div><div class="vmlbls"><span>No Value</span><span>Strong Value</span></div></div></div>`;},
+
+vStreak(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🔥</div><div><div class="g-ttl">Streak Analyzer</div><div class="g-sub">Win/Loss streak probability</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Your Record</div><div class="sec-row g3"><div class="inp-group"><label>Total Bets</label><input type="number" id="st-total" class="inp inp-sm" value="50" oninput="app.calcStreak()"></div><div class="inp-group"><label>Wins</label><input type="number" id="st-wins" class="inp inp-sm" value="28" oninput="app.calcStreak()"></div><div class="inp-group"><label>Unit Size ($)</label><input type="number" id="st-unit" class="inp inp-sm" value="10" oninput="app.calcStreak()"></div></div></div><div id="st-res"></div></div>`;},
+iStreak(){this.calcStreak()},
+calcStreak(){const total=parseInt(document.getElementById('st-total').value)||50,wins=parseInt(document.getElementById('st-wins').value)||28,unit=parseFloat(document.getElementById('st-unit').value)||10,wr=wins/total,losses=total-wins,expLoss=Math.round(Math.log(total*(1-wr))/Math.log(1/(1-wr))+0.5),expWin=Math.round(Math.log(total*wr)/Math.log(1/wr)+0.5),profit=wins-losses,roi=total>0?((wins*unit-losses*unit)/(total*unit)*100):0,el=document.getElementById('st-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Win Rate</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${(wr*100).toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Net Units</div><div style="font-size:20px;font-weight:900;color:${profit>=0?'var(--accent)':'var(--danger)'}">${profit>=0?'+':''}${profit.toFixed(1)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">ROI</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${roi>=0?'+':''}${roi.toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Profit ($)</div><div style="font-size:20px;font-weight:900;color:${profit>=0?'var(--accent)':'var(--danger)'}">$${(profit*unit).toFixed(0)}</div></div></div></div><div class="bd"><div class="bdh"><div class="bdt">Streak Analysis</div></div><div class="bdr"><span class="bdl">Expected Longest Win Streak</span><span class="bdv a">${expWin} bets</span></div><div class="bdr"><span class="bdl">Expected Longest Loss Streak</span><span class="bdv d">${expLoss} bets</span></div><div class="bdr"><span class="bdl">Prob. of 3+ Loss Streak</span><span class="bdv d">${(Math.pow(1-wr,3)*100).toFixed(1)}%</span></div><div class="bdr"><span class="bdl">Prob. of 5+ Win Streak</span><span class="bdv a">${(Math.pow(wr,5)*100).toFixed(1)}%</span></div></div>`;},
+
+vBkSim(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🎲</div><div><div class="g-ttl">Bankroll Simulator</div><div class="g-sub">Monte Carlo simulation</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Simulation Parameters</div><div class="sec-row"><div class="inp-group"><label>Bankroll ($)</label><input type="number" id="sim-bk" class="inp inp-sm" value="1000" oninput="app.calcBkSim()"></div><div class="inp-group"><label>Win Rate (%)</label><input type="number" id="sim-wr" class="inp inp-sm" value="55" oninput="app.calcBkSim()"></div></div><div class="sec-row"><div class="inp-group"><label>Avg Odds</label><input type="number" id="sim-od" class="inp inp-sm" value="2.00" step="0.01" oninput="app.calcBkSim()"></div><div class="inp-group"><label>Kelly Fraction</label><input type="number" id="sim-kf" class="inp inp-sm" value="0.5" step="0.05" oninput="app.calcBkSim()"></div></div><div class="sec-row"><div class="inp-group"><label>Number of Bets</label><input type="number" id="sim-n" class="inp inp-sm" value="100" oninput="app.calcBkSim()"></div><div class="inp-group"><label>Simulations</label><input type="number" id="sim-sims" class="inp inp-sm" value="10" oninput="app.calcBkSim()"></div></div></div><div id="sim-res"></div></div>`;},
+iBkSim(){this.calcBkSim()},
+calcBkSim(){const bk=parseFloat(document.getElementById('sim-bk').value)||1000,wr=parseFloat(document.getElementById('sim-wr').value)/100||.55,od=parseFloat(document.getElementById('sim-od').value)||2,kf=parseFloat(document.getElementById('sim-kf').value)||.5,n=parseInt(document.getElementById('sim-n').value)||100,sims=parseInt(document.getElementById('sim-sims').value)||10,finalBks=[];for(let s=0;s<sims;s++){let curBk=bk;for(let i=0;i<n;i++){const kellyFull=((wr*(od-1)-(1-wr))/(od-1)),stake=Math.max(0,curBk*kellyFull*kf),win=Math.random()<wr;curBk+=win?stake*(od-1):-stake;if(curBk<=0){curBk=0;break}}finalBks.push(curBk);}finalBks.sort((a,b)=>a-b);const median=finalBks[Math.floor(sims/2)],best=finalBks[sims-1],worst=finalBks[0],roi=((median-bk)/bk*100);let chartHTML='<div class="chart-bar">';const maxH=Math.max(...finalBks);finalBks.forEach(v=>{const h=Math.max(2,(v/maxH)*45);chartHTML+=`<div class="bar" style="height:${h}px" title="$${v.toFixed(0)}"></div>`});chartHTML+='</div>';const el=document.getElementById('sim-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Median</div><div style="font-size:18px;font-weight:900;color:var(--accent)">$${median.toFixed(0)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">ROI</div><div style="font-size:18px;font-weight:900;color:${roi>=0?'var(--accent)':'var(--danger)'}">${roi>=0?'+':''}${roi.toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Best</div><div style="font-size:18px;font-weight:900;color:var(--accent)">$${best.toFixed(0)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Worst</div><div style="font-size:18px;font-weight:900;color:var(--danger)">$${worst.toFixed(0)}</div></div></div>${chartHTML}<div style="display:flex;justify-content:space-between;font-size:7px;color:var(--text3);margin-top:2px"><span>Worst</span><span>Best</span></div></div><div class="bd"><div class="bdh"><div class="bdt">Distribution</div></div><div class="bdr"><span class="bdl">Bust Rate (0 bankroll)</span><span class="bdv d">${finalBks.filter(v=>v<=0).length/sims*100}%</span></div><div class="bdr"><span class="bdl">Above Starting</span><span class="bdv a">${finalBks.filter(v=>v>bk).length/sims*100}%</span></div></div>`;},
+
+vROI(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">📊</div><div><div class="g-ttl">ROI Tracker</div><div class="g-sub">Detailed profit analysis</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Performance Data</div><div class="sec-row"><div class="inp-group"><label>Total Invested ($)</label><input type="number" id="roi-inv" class="inp inp-sm" value="5000" oninput="app.calcROI()"></div><div class="inp-group"><label>Total Returned ($)</label><input type="number" id="roi-ret" class="inp inp-sm" value="5650" oninput="app.calcROI()"></div></div><div class="sec-row"><div class="inp-group"><label>Total Bets</label><input type="number" id="roi-bets" class="inp inp-sm" value="120" oninput="app.calcROI()"></div><div class="inp-group"><label>Units Won</label><input type="number" id="roi-units" class="inp inp-sm" value="6.5" step="0.1" oninput="app.calcROI()"></div></div></div><div id="roi-res"></div></div>`;},
+iROI(){this.calcROI()},
+calcROI(){const inv=parseFloat(document.getElementById('roi-inv').value)||0,ret=parseFloat(document.getElementById('roi-ret').value)||0,bets=parseInt(document.getElementById('roi-bets').value)||0,units=parseFloat(document.getElementById('roi-units').value)||0;if(!inv)return;const profit=ret-inv,roi=(profit/inv)*100,avgStake=inv/bets,unitSize=avgStake,yield_=bets>0?(profit/(bets*unitSize)*100):0,el=document.getElementById('roi-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="text-align:center;margin-bottom:12px"><div class="rlab">Total Profit</div><div style="font-size:36px;font-weight:900;color:${profit>=0?'var(--accent)':'var(--danger)'};letter-spacing:-1px">${profit>=0?'+':''}$${profit.toFixed(2)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">ROI</div><div style="font-size:18px;font-weight:900;color:${roi>=0?'var(--accent)':'var(--danger)'}">${roi>=0?'+':''}${roi.toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Yield</div><div style="font-size:18px;font-weight:900;color:${yield_>=0?'var(--accent)':'var(--danger)'}">${yield_>=0?'+':''}${yield_.toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Units Won</div><div style="font-size:18px;font-weight:900;color:var(--accent)">${units>=0?'+':''}${units.toFixed(1)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Avg Stake</div><div style="font-size:18px;font-weight:900;color:var(--text)">$${avgStake.toFixed(2)}</div></div></div><div class="prog"><div class="pf" style="width:${Math.min(Math.max(roi+50,0),100)}%;background:${roi>=0?'var(--accent)':'var(--danger)'}"></div></div><div style="display:flex;justify-content:space-between;font-size:8px;color:var(--text3);margin-top:2px"><span>-$${inv.toFixed(0)}</span><span>+$${(ret).toFixed(0)}</span></div></div>`;},
+
+vBT(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">📝</div><div><div class="g-ttl">Bet Tracker</div><div class="g-sub">Log & track your bets</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Add New Bet</div><div class="inp-group"><label>Market</label><input type="text" id="bt-market" class="inp inp-sm" placeholder="e.g., Home Win" value="Home Win"></div><div class="sec-row"><div class="inp-group"><label>Stake ($)</label><input type="number" id="bt-stake" class="inp inp-sm" value="50"></div><div class="inp-group"><label>Odds</label><input type="number" id="bt-odds" class="inp inp-sm" value="2.00" step="0.01"></div></div><div class="sec-row"><div class="inp-group"><label>Result</label><select id="bt-result" class="inp inp-sm"><option value="win">Win</option><option value="loss">Loss</option><option value="void">Void</option></select></div><div class="inp-group"><label></label><button style="width:100%;padding:10px;background:linear-gradient(135deg,var(--accent),#00cc6a);color:#000;border:none;border-radius:var(--radius-xs);font-weight:700;font-size:11px;cursor:pointer;text-transform:uppercase;letter-spacing:.5px" onclick="app.addBet()">Add Bet</button></div></div></div><div id="bt-res"></div></div>`;},
+iBT(){this.calcBT()},
+addBet(){const market=document.getElementById('bt-market').value,stake=parseFloat(document.getElementById('bt-stake').value)||0,odds=parseFloat(document.getElementById('bt-odds').value)||0,result=document.getElementById('bt-result').value;if(!market||!stake||!odds)return;this.btBets.push({market,stake,odds,result,date:new Date().toLocaleDateString()});this.calcBT()},
+calcBT(){const bets=this.btBets,totalInvested=bets.reduce((s,b)=>s+b.stake,0),wins=bets.filter(b=>b.result==='win'),losses=bets.filter(b=>b.result==='loss'),voids=bets.filter(b=>b.result==='void'),totalReturned=wins.reduce((s,b)=>s+b.stake*b.odds,0)+voids.reduce((s,b)=>s+b.stake,0),profit=totalReturned-totalInvested,wr=bets.length>0?(wins.length/(wins.length+losses.length)*100):0,el=document.getElementById('bt-res');if(!el)return;let betsHTML='';bets.slice(-10).reverse().forEach(b=>{const p=b.result==='win'?(b.stake*b.odds-b.stake):b.result==='loss'?-b.stake:0;betsHTML+=`<div class="bt-entry"><div class="bt-entry-row"><span class="bt-entry-label">${b.market}</span><span class="bt-entry-val ${p>=0?'profit':'loss'}">${p>=0?'+':''}$${p.toFixed(2)}</span></div><div class="bt-entry-row"><span class="bt-entry-label">${b.stake} @ ${b.odds} • ${b.result.toUpperCase()}</span><span class="bt-entry-label">${b.date}</span></div></div>`});el.innerHTML=`<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Total Bets</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${bets.length}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Win Rate</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${wr.toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Profit/Loss</div><div style="font-size:20px;font-weight:900;color:${profit>=0?'var(--accent)':'var(--danger)'}">${profit>=0?'+':''}$${profit.toFixed(2)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">ROI</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${totalInvested>0?((profit/totalInvested)*100).toFixed(1):'0'}%</div></div></div></div>${betsHTML?'<div style="margin-top:12px"><div style="font-size:9px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Recent Bets</div>'+betsHTML+'</div>':''}`;},
+
+vAH(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🌏</div><div><div class="g-ttl">Asian Handicap</div><div class="g-sub">AH converter & odds</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Match Setup</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Home Odds</label><input type="number" id="ah-h" class="inp inp-sm" value="1.85" step="0.01" oninput="app.calcAH()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Away Odds</label><input type="number" id="ah-a" class="inp inp-sm" value="2.05" step="0.01" oninput="app.calcAH()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Handicap Line</div><div class="tabs" id="ah-lines"><div class="tab" onclick="app.setAHLine(-1.5,this)">-1.5</div><div class="tab" onclick="app.setAHLine(-1,this)">-1.0</div><div class="tab active" onclick="app.setAHLine(-0.5,this)">-0.5</div><div class="tab" onclick="app.setAHLine(0,this)">0.0</div><div class="tab" onclick="app.setAHLine(0.5,this)">+0.5</div><div class="tab" onclick="app.setAHLine(1,this)">+1.0</div><div class="tab" onclick="app.setAHLine(1.5,this)">+1.5</div></div></div><div id="ah-res"></div></div>`;},
+setAHLine(l,el){this.asianLine=l;document.querySelectorAll('#ah-lines .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');this.calcAH()},
+calcAH(){const h=parseFloat(document.getElementById('ah-h').value),a=parseFloat(document.getElementById('ah-a').value);if(!h||!a||h<=1||a<=1)return;const line=this.asianLine,impH=1/h,impA=1/a,total=impH+impA,fairH=impH/total,fairA=impA/total,adjOdds=line<0?{h:h*(1-Math.abs(line)*.12),a:a*(1+Math.abs(line)*.15)}:{h:h*(1+line*.12),a:a*(1-line*.15)},lineStr=line===0?'0.0 (Draw No Bet)':(line>0?'+':'')+line.toFixed(1),el=document.getElementById('ah-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="text-align:center;margin-bottom:12px"><div class="rlab">Asian Handicap Line</div><div style="font-size:24px;font-weight:900;color:var(--accent)">${lineStr}</div></div><table class="dtbl"><thead><tr><th>Side</th><th>Adj. Odds</th><th>Fair Prob.</th></tr></thead><tbody><tr><td>Home ${lineStr}</td><td class="profit">${adjOdds.h.toFixed(2)}</td><td>${(fairH*100).toFixed(1)}%</td></tr><tr><td>Away ${(-line).toFixed(1)}</td><td class="profit">${adjOdds.a.toFixed(2)}</td><td>${(fairA*100).toFixed(1)}%</td></tr></tbody></table></div><div class="ib" style="margin-top:10px"><div class="it"><strong>How it works:</strong> Asian Handicap eliminates the draw.</div></div>`;},
+
+vH(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🛡️</div><div><div class="g-ttl">Hedge Calculator</div><div class="g-sub">Secure Your Winnings</div></div></div>
+<div class="tabs" id="h-fmt"><div class="tab active" onclick="app.sHF('american',this)">American</div><div class="tab" onclick="app.sHF('decimal',this)">Decimal</div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Existing Bet</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Stake ($)</label><div class="inp-wrap"><span class="px">$</span><input type="number" id="h-st" class="inp" style="padding-left:4px" value="100" oninput="app.cH()"></div></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Odds</label><input type="text" id="h-od" class="inp inp-sm" value="+200" oninput="app.cH()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Hedge Odds</div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Current Market Odds</label><input type="text" id="h-cu" class="inp inp-sm" value="-150" oninput="app.cH()"></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">3</span> Strategy</div><div class="rrow"><div class="rbtn act" onclick="app.sHS('equal',this)"><div style="font-size:13px;margin-bottom:1px">⚖️</div><div class="rl">Equal</div></div><div class="rbtn" onclick="app.sHS('recover',this)"><div style="font-size:13px;margin-bottom:1px">↩️</div><div class="rl">Recover</div></div><div class="rbtn" onclick="app.sHS('custom',this)"><div style="font-size:13px;margin-bottom:1px">✏️</div><div class="rl">Custom</div></div></div><div class="ib" style="margin-bottom:0"><div class="it">Locks in the same profit regardless of outcome.</div></div></div><div id="h-res"></div></div>`;},
+sHF(f,el){this.hof=f;document.querySelectorAll('#h-fmt .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');const o=document.getElementById('h-od'),c=document.getElementById('h-cu');if(f==='decimal'){o.value='3.00';c.value='1.67'}else{o.value='+200';c.value='-150'}this.cH()},
+sHS(s,el){this.hs=s;el.parentElement.querySelectorAll('.rbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');this.cH()},
+cH(){const s=parseFloat(document.getElementById('h-st').value),oRaw=document.getElementById('h-od').value,cRaw=document.getElementById('h-cu').value;if(!s||!oRaw||!cRaw)return;const toV=v=>{const n=parseFloat(v);return this.hof==='decimal'?n:(n>0?(n/100)+1:(100/Math.abs(n))+1)},o=toV(oRaw),c=toV(cRaw);if(isNaN(o)||isNaN(c)||o<=1||c<=1)return;let hs,p1,p2;if(this.hs==='equal'){hs=(s*o)/c;p1=(s*o)-s-hs;p2=(hs*c)-s-hs}else if(this.hs==='recover'){p1=s*(o-1);hs=p1/(c-1);p2=(hs*c)-s-hs}else{hs=s*.5;p1=(s*o)-s-hs;p2=(hs*c)-s-hs}const tr=s+hs,r1=tr>0?(p1/tr)*100:0,r2=tr>0?(p2/tr)*100:0;document.getElementById('h-res').innerHTML=`<div class="rb"><div style="display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)"><span class="rlab">Hedge Analysis</span><span style="font-size:8px;font-weight:700;color:${p1>=0&&p2>=0?'var(--accent)':'var(--warning)'};background:${p1>=0&&p2>=0?'var(--accent-dim)':'var(--warning-dim)'};padding:1px 4px;border-radius:2px">${p1>=0&&p2>=0?'GUARANTEED':'PARTIAL'}</span></div><div style="text-align:center;margin-bottom:10px"><div style="font-size:8px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Hedge Stake</div><div style="font-size:34px;font-weight:900;color:var(--text);letter-spacing:-.5px">$${hs.toFixed(0)}</div><div style="font-size:9px;color:var(--text3);margin-top:1px">Total Risk: $${tr.toFixed(2)}</div></div><table class="dtbl"><thead><tr><th>Outcome</th><th>ROI</th><th>Profit</th></tr></thead><tbody><tr><td>Original Wins</td><td class="profit">${r1.toFixed(1)}%</td><td class="profit">+$${p1.toFixed(2)}</td></tr><tr><td>Hedge Wins</td><td class="profit">${r2.toFixed(1)}%</td><td class="profit">+$${p2.toFixed(2)}</td></tr></tbody></table></div>`;},
+
+vU(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">💰</div><div><div class="g-ttl">Unit Tracker</div><div class="g-sub">ROI, Strike Rate & Bankroll</div></div></div>
+<div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Bankroll ($)</label><input type="number" id="u-bk" class="inp inp-sm" value="1000" oninput="app.cU()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Unit Size (%)</label><input type="number" id="u-pct" class="inp inp-sm" value="1" oninput="app.cU()"></div></div>
+<div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Win Rate (%)</label><input type="number" id="u-wr" class="inp inp-sm" value="55" oninput="app.cU()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Avg Odds</label><input type="number" id="u-od" class="inp inp-sm" value="1.90" step="0.01" oninput="app.cU()"></div></div>
+<div class="opt-group"><div class="opt-group-title">Performance Metrics</div><div class="opt-row"><span class="opt-label">Break Even WR</span><span class="opt-value warning" id="u-be">-</span></div><div class="opt-row"><span class="opt-label">Profit per Win</span><span class="opt-value accent" id="u-ppw">-</span></div></div>
+<div class="rb"><div class="rlab">Expected ROI</div><div class="rval" id="u-roi">0.00%</div><div style="font-size:9px;color:var(--text2);margin-top:2px"><span id="u-uv">Unit Value: $10.00</span></div></div></div>`;},
+iU(){this.cU()},
+cU(){const bk=parseFloat(document.getElementById('u-bk').value)||0,pct=parseFloat(document.getElementById('u-pct').value)||0,wr=parseFloat(document.getElementById('u-wr').value)/100||0,od=parseFloat(document.getElementById('u-od').value)||0,uv=bk*(pct/100),ep=(wr*(od-1)*uv)-((1-wr)*uv),roi=uv>0?(ep/uv)*100:0,be=od>0?(1/od*100):0,ppw=od>0?((od-1)*uv):0,el=document.getElementById('u-roi');el.textContent=roi.toFixed(2)+'%';el.className=roi>=0?'rval':'rval neg';document.getElementById('u-uv').textContent='Unit Value: $'+uv.toFixed(2);const beEl=document.getElementById('u-be');if(beEl)beEl.textContent=be.toFixed(1)+'%';const ppwEl=document.getElementById('u-ppw');if(ppwEl)ppwEl.textContent='$'+ppw.toFixed(2);},
+
+vD(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">⚖️</div><div><div class="g-ttl">Draw No Bet</div><div class="g-sub">Convert to DNB & Double Chance</div></div></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Home (1)</label><input type="number" id="d-h" class="inp inp-sm" value="1.90" step="0.01" oninput="app.cD()"></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Draw (X)</label><input type="number" id="d-x" class="inp inp-sm" value="3.40" step="0.01" oninput="app.cD()"></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Away (2)</label><input type="number" id="d-a" class="inp inp-sm" value="4.20" step="0.01" oninput="app.cD()"></div>
+<div class="rb"><div class="sec-row" style="gap:10px"><div><div class="rlab">Home DNB</div><div class="rval" style="font-size:18px" id="d-hdnb">-</div></div><div><div class="rlab">Away DNB</div><div class="rval" style="font-size:18px" id="d-adnb">-</div></div><div><div class="rlab">DC 1X</div><div class="rval" style="font-size:18px" id="d-1x">-</div></div><div><div class="rlab">DC X2</div><div class="rval" style="font-size:18px" id="d-x2">-</div></div></div></div></div>`;},
+iD(){this.cD()},
+cD(){const h=parseFloat(document.getElementById('d-h').value),x=parseFloat(document.getElementById('d-x').value),a=parseFloat(document.getElementById('d-a').value);if(h&&x&&a){const ih=1/h,ix=1/x,ia=1/a,t=ih+ix+ia,fh=ih/t,fa=ia/t,fx=ix/t;document.getElementById('d-hdnb').textContent=((fh+fa)/fh).toFixed(2);document.getElementById('d-adnb').textContent=((fh+fa)/fa).toFixed(2);document.getElementById('d-1x').textContent=(1/(fh+fx)).toFixed(2);document.getElementById('d-x2').textContent=(1/(fx+fa)).toFixed(2)}},
+
+vEV(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🧮</div><div><div class="g-ttl">Expected Value</div><div class="g-sub">Calculate +EV & Break-Even</div></div></div>
+<div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Stake ($)</label><input type="number" id="ev-st" class="inp inp-sm" value="100" oninput="app.cEV()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Odds</label><input type="number" id="ev-od" class="inp inp-sm" value="2.00" step="0.01" oninput="app.cEV()"></div></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">True Win Probability (%)</label><input type="number" id="ev-p" class="inp inp-sm" value="55" oninput="app.cEV()"></div>
+<div class="opt-group"><div class="opt-group-title">EV Breakdown</div><div class="opt-row"><span class="opt-label">Win Payout</span><span class="opt-value accent" id="ev-wp">-</span></div><div class="opt-row"><span class="opt-label">Loss Cost</span><span class="opt-value danger" id="ev-lc">-</span></div><div class="opt-row"><span class="opt-label">Break Even %</span><span class="opt-value warning" id="ev-be2">-</span></div></div>
+<div class="rb"><div class="rlab">Expected Value</div><div class="rval" id="ev-res">+$0.00</div><div style="font-size:9px;color:var(--text2);margin-top:2px" id="ev-be">Break Even: 50%</div></div></div>`;},
+cEV(){const s=parseFloat(document.getElementById('ev-st').value)||0,o=parseFloat(document.getElementById('ev-od').value)||0,p=parseFloat(document.getElementById('ev-p').value)/100||0,ev=(p*(s*(o-1)))-((1-p)*s),el=document.getElementById('ev-res');el.textContent=(ev>=0?'+':'')+'$'+ev.toFixed(2);el.className=ev>=0?'rval':'rval neg';document.getElementById('ev-be').textContent='Break Even: '+((1/o)*100).toFixed(1)+'%';const wp=document.getElementById('ev-wp');if(wp)wp.textContent='$'+(s*(o-1)).toFixed(2);const lc=document.getElementById('ev-lc');if(lc)lc.textContent='-$'+s.toFixed(2);const be2=document.getElementById('ev-be2');if(be2)be2.textContent=((1/o)*100).toFixed(1)+'%';},
+
+vO(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🔄</div><div><div class="g-ttl">Odds Converter</div><div class="g-sub">Instant conversion & Implied Prob</div></div></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Decimal Odds</label><input type="number" id="o-dec" class="inp inp-sm" value="2.00" step="0.01" oninput="app.cO()"></div>
+<div class="rb"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><div class="rlab">American</div><div class="rval" style="font-size:16px" id="o-am">+100</div></div><div><div class="rlab">Fractional</div><div class="rval" style="font-size:16px" id="o-fr">1/1</div></div><div><div class="rlab">Implied Prob</div><div class="rval" style="font-size:16px" id="o-pr">50%</div></div></div></div></div>`;},
+iO(){this.cO()},
+cO(){const d=parseFloat(document.getElementById('o-dec').value);if(!d||d<=1)return;document.getElementById('o-am').textContent=d>=2?'+'+Math.round((d-1)*100):'-'+Math.round(100/(d-1));const v=d-1;let n=Math.round(v*100),dn=100,g=1;for(let i=Math.min(n,dn);i>1;i--){if(n%i===0&&dn%i===0){g=i;break}}document.getElementById('o-fr').textContent=(n/g)+'/'+(dn/g);document.getElementById('o-pr').textContent=((1/d)*100).toFixed(2)+'%';},
+
+vFB(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🎁</div><div><div class="g-ttl">Free Bet Converter</div><div class="g-sub">Maximize bonus value</div></div></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Free Bet ($)</label><input type="number" id="fb-am" class="inp inp-sm" value="50" oninput="app.cFB()"></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Lay Odds</label><input type="number" id="fb-lay" class="inp inp-sm" value="3.00" step="0.01" oninput="app.cFB()"></div>
+<div class="opt-group"><div class="opt-group-title">Free Bet Strategy</div><div class="opt-row"><span class="opt-label">Expected Retention</span><span class="opt-value accent">~78%</span></div><div class="opt-row"><span class="opt-label">Optimal Lay Odds</span><span class="opt-value warning">4.00 - 8.00</span></div></div>
+<div class="rb"><div class="rlab">Guaranteed Profit</div><div class="rval" id="fb-res">-</div></div></div>`;},
+cFB(){const a=parseFloat(document.getElementById('fb-am').value),l=parseFloat(document.getElementById('fb-lay').value);if(a&&l)document.getElementById('fb-res').textContent='~$'+(a*.78).toFixed(2);},
+
+vPL(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🔗</div><div><div class="g-ttl">Parlay Calculator</div><div class="g-sub">Multi-leg payouts</div></div></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Stake ($)</label><input type="number" id="pl-st" class="inp inp-sm" value="10" oninput="app.cPL()"></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Legs (comma separated)</label><input type="text" id="pl-l" class="inp inp-sm" value="1.50, 2.00, 1.80" oninput="app.cPL()"></div>
+<div class="opt-group"><div class="opt-group-title">Parlay Info</div><div class="opt-row"><span class="opt-label">Combined Probability</span><span class="opt-value warning" id="pl-cp">-</span></div><div class="opt-row"><span class="opt-label">Number of Legs</span><span class="opt-value" id="pl-nl">-</span></div></div>
+<div class="rb"><div class="rlab">Total Payout</div><div class="rval" id="pl-res">-</div></div></div>`;},
+cPL(){const s=parseFloat(document.getElementById('pl-st').value),ls=document.getElementById('pl-l').value;if(s&&ls){const legs=ls.split(',').map(x=>parseFloat(x.trim()));let to=1;let cp=1;legs.forEach(l=>{if(l>1){to*=l;cp*=(1/l)}});document.getElementById('pl-res').textContent='$'+(s*to).toFixed(2);const cpEl=document.getElementById('pl-cp');if(cpEl)cpEl.textContent=(cp*100).toFixed(2)+'%';const nlEl=document.getElementById('pl-nl');if(nlEl)nlEl.textContent=legs.length;}},
+
+vC(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">📉</div><div><div class="g-ttl">CLV Tracker</div><div class="g-sub">Track Closing Line Value</div></div></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Your Odds</label><input type="number" id="c-y" class="inp inp-sm" value="2.00" step="0.01" oninput="app.cC()"></div>
+<div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Closing Odds</label><input type="number" id="c-c" class="inp inp-sm" value="1.80" step="0.01" oninput="app.cC()"></div>
+<div class="opt-group"><div class="opt-group-title">CLV Guide</div><div class="opt-row"><span class="opt-label">Positive CLV</span><span class="opt-value accent">You beat the market</span></div><div class="opt-row"><span class="opt-label">Negative CLV</span><span class="opt-value danger">Market beat you</span></div></div>
+<div class="rb"><div class="rlab">CLV</div><div class="rval" id="c-res">0.00%</div></div></div>`;},
+cC(){const y=parseFloat(document.getElementById('c-y').value),c=parseFloat(document.getElementById('c-c').value);if(y&&c){const v=(y/c-1)*100,el=document.getElementById('c-res');el.textContent=(v>=0?'+':'')+v.toFixed(2)+'%';el.className=v>=0?'rval':'rval neg'}},
+
+vIP(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">📊</div><div><div class="g-ttl">Implied Probability</div><div class="g-sub">Find value in odds</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Your Estimated Probability</div><div class="inp-wrap"><span class="px">%</span><input type="number" id="ip-p" class="inp" style="padding-left:4px" value="55" oninput="app.calcIP()"></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Bookmaker Odds</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Decimal Odds</label><input type="number" id="ip-od" class="inp inp-sm" value="2.00" step="0.01" oninput="app.calcIP()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Stake ($)</label><input type="number" id="ip-st" class="inp inp-sm" value="100" oninput="app.calcIP()"></div></div></div>
+<div class="opt-group"><div class="opt-group-title">Additional Options</div><div class="opt-row"><span class="opt-label">Max Fair Odds</span><span class="opt-value accent" id="ip-max-fair">-</span></div><div class="opt-row"><span class="opt-label">Min Probability</span><span class="opt-value warning" id="ip-min-prob">-</span></div></div>
+<div id="ip-res"></div></div>`;},
+calcIP(){const p=parseFloat(document.getElementById('ip-p').value)/100,od=parseFloat(document.getElementById('ip-od').value),st=parseFloat(document.getElementById('ip-st').value)||0;if(!p||!od||od<=1)return;const impliedProb=1/od,fairOdds=1/p,edge=((p*od)-1)*100,ev=(p*(st*(od-1)))-((1-p)*st),hasValue=p>impliedProb,roi=(p*od-1)*100,be=impliedProb*100,mf=document.getElementById('ip-max-fair'),mp=document.getElementById('ip-min-prob');if(mf)mf.textContent=fairOdds.toFixed(2);if(mp)mp.textContent=(impliedProb*100).toFixed(1)+'%';const el=document.getElementById('ip-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)"><span class="rlab">Value Analysis</span><span class="wbdg ${hasValue?'pos':'neg'}">${hasValue?'✅ VALUE':'❌ NO VALUE'}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Your Prob.</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${(p*100).toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Implied Prob.</div><div style="font-size:20px;font-weight:900;color:var(--text2)">${(impliedProb*100).toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Fair Odds</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${fairOdds.toFixed(2)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Break Even</div><div style="font-size:20px;font-weight:900;color:var(--warning)">${be.toFixed(1)}%</div></div></div><div style="background:${hasValue?'var(--accent-dim)':'var(--danger-dim)'};border:1px solid ${hasValue?'rgba(0,255,136,.2)':'rgba(255,68,85,.2)'};border-radius:var(--radius-sm);padding:12px;text-align:center"><div style="font-size:9px;color:var(--text2);text-transform:uppercase;font-weight:700;letter-spacing:.5px;margin-bottom:4px">Expected Value</div><div style="font-size:28px;font-weight:900;color:${hasValue?'var(--accent)':'var(--danger)'};letter-spacing:-1px">${ev>=0?'+':''}$${ev.toFixed(2)}</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Edge: ${edge>=0?'+':''}${edge.toFixed(2)}% | ROI: ${roi>=0?'+':''}${roi.toFixed(2)}%</div></div></div><div class="vm"><div class="vmh"><div class="vml">Value Gauge</div><div class="vmv" style="color:${hasValue?'var(--accent)':'var(--danger)'}">${edge>=0?'+':''}${edge.toFixed(2)}%</div></div><div class="vmb"><div class="vmf ${hasValue?'pos':'neg'}" style="width:${Math.min(Math.abs(edge)*5,100)}%"></div></div><div class="vmlbls"><span>No Value</span><span>Strong Value</span></div></div>`;},
+
+vHTFT(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🔄</div><div><div class="g-ttl">HT/FT Predictor</div><div class="g-sub">Half Time/Full Time probabilities</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Match xG</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Home xG (Full)</label><input type="number" id="htft-hx" class="inp inp-sm" value="1.50" step="0.01" oninput="app.calcHTFT()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Away xG (Full)</label><input type="number" id="htft-ax" class="inp inp-sm" value="1.10" step="0.01" oninput="app.calcHTFT()"></div></div></div><div id="htft-res"></div></div>`;},
+calcHTFT(){const hx=parseFloat(document.getElementById('htft-hx').value)||0,ax=parseFloat(document.getElementById('htft-ax').value)||0;if(!hx||!ax)return;const hHT=hx/2,aHT=ax/2,fact=n=>{if(n<=1)return 1;let r=1;for(let i=2;i<=n;i++)r*=i;return r},pois=(l,k)=>{if(l<=0)return k===0?1:0;return Math.pow(l,k)*Math.exp(-l)/fact(k)};let htH=0,htD=0,htA=0;for(let ay=0;ay<=3;ay++)for(let hy=0;hy<=3;hy++){const sp=pois(hHT,hy)*pois(aHT,ay);if(hy>ay)htH+=sp;else if(hy===ay)htD+=sp;else htA+=sp;}const ftR=this._pe(hx,ax,0,0,0,false);const combos=[{label:'H/H',desc:'Home/Home',prob:htH*ftR.hw},{label:'H/D',desc:'Home/Draw',prob:htH*ftR.dr},{label:'H/A',desc:'Home/Away',prob:htH*ftR.aw},{label:'D/H',desc:'Draw/Home',prob:htD*ftR.hw},{label:'D/D',desc:'Draw/Draw',prob:htD*ftR.dr},{label:'D/A',desc:'Draw/Away',prob:htD*ftR.aw},{label:'A/H',desc:'Away/Home',prob:htA*ftR.hw},{label:'A/D',desc:'Away/Draw',prob:htA*ftR.dr},{label:'A/A',desc:'Away/Away',prob:htA*ftR.aw}];combos.sort((a,b)=>b.prob-a.prob);let html=`<div class="p-sec"><div class="p-st">HT/FT Probabilities</div>`;combos.forEach(c=>{html+=`<div class="pi" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:4px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-xs)"><div><span style="font-size:11px;font-weight:800;color:var(--text)">${c.label}</span><span style="font-size:8px;color:var(--text2);margin-left:6px">${c.desc}</span></div><div style="text-align:right"><div style="font-size:14px;font-weight:800;color:var(--accent)">${(c.prob*100).toFixed(1)}%</div><div style="font-size:9px;color:var(--text2)">${(1/c.prob).toFixed(2)}</div></div></div>`});html+=`</div>`;document.getElementById('htft-res').innerHTML=html;},
+
+vCS(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">🎯</div><div><div class="g-ttl">Correct Score Predictor</div><div class="g-sub">Exact score probabilities</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Match xG</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Home xG</label><input type="number" id="cs-hx" class="inp inp-sm" value="1.50" step="0.01" oninput="app.calcCS()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Away xG</label><input type="number" id="cs-ax" class="inp inp-sm" value="1.10" step="0.01" oninput="app.calcCS()"></div></div></div><div id="cs-res"></div></div>`;},
+calcCS(){const hx=parseFloat(document.getElementById('cs-hx').value)||0,ax=parseFloat(document.getElementById('cs-ax').value)||0;if(!hx||!ax)return;const fact=n=>{if(n<=1)return 1;let res=1;for(let i=2;i<=n;i++)res*=i;return res},pois=(l,k)=>{if(l<=0)return k===0?1:0;return Math.pow(l,k)*Math.exp(-l)/fact(k)};let allScores=[];for(let ay=0;ay<=6;ay++)for(let hx2=0;hx2<=6;hx2++){const sp=pois(hx,hx2)*pois(ax,ay);allScores.push({score:`${hx2}-${ay}`,prob:sp,pct:sp*100})}allScores.sort((a,b)=>b.prob-a.prob);let html=`<div class="p-sec"><div class="p-st">Top 15 Most Likely Scores</div>`;allScores.slice(0,15).forEach((sc,i)=>{const isTop=i===0;html+=`<div class="tsi ${isTop?'top':''}"><div class="tsr">${isTop?'👑':'#'+(i+1)}</div><div class="tss">${sc.score}</div><div class="tsp">${sc.pct.toFixed(1)}%</div><div class="tso">${(1/sc.prob).toFixed(2)}</div></div>`});html+=`</div>`;document.getElementById('cs-res').innerHTML=html;},
+
+vVB(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">💎</div><div><div class="g-ttl">Value Bet Scanner</div><div class="g-sub">Scan for +EV opportunities</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Your Analysis</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Your Est. Probability (%)</label><input type="number" id="vb-p" class="inp inp-sm" value="55" oninput="app.calcVB()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Bookmaker Odds</label><input type="number" id="vb-od" class="inp inp-sm" value="2.10" step="0.01" oninput="app.calcVB()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> Additional Context</div><div class="sec-row"><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Min Edge Required (%)</label><input type="number" id="vb-min" class="inp inp-sm" value="3" step="0.5" oninput="app.calcVB()"></div><div><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Stake ($)</label><input type="number" id="vb-st" class="inp inp-sm" value="50" oninput="app.calcVB()"></div></div></div><div id="vb-res"></div></div>`;},
+iVB(){this.calcVB()},
+calcVB(){const p=parseFloat(document.getElementById('vb-p').value)/100,od=parseFloat(document.getElementById('vb-od').value),minEdge=parseFloat(document.getElementById('vb-min').value)/100||.03,st=parseFloat(document.getElementById('vb-st').value)||0;if(!p||!od||od<=1)return;const impliedProb=1/od,edge=((p*od)-1)*100,ev=(p*(st*(od-1)))-((1-p)*st),hasValue=p>impliedProb&&edge/100>=minEdge,fairOdds=1/p,kellyFull=((p*(od-1)-(1-p))/(od-1)),stake=Math.max(0,1000*kellyFull*.5);const el=document.getElementById('vb-res');if(!el)return;el.innerHTML=`<div class="rb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)"><span class="rlab">Value Analysis</span><span class="wbdg ${hasValue?'pos':'neg'}">${hasValue?'✅ VALUE BET':'❌ NO VALUE'}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Your Prob.</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${(p*100).toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Implied Prob.</div><div style="font-size:20px;font-weight:900;color:var(--text2)">${(impliedProb*100).toFixed(1)}%</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Fair Odds</div><div style="font-size:20px;font-weight:900;color:var(--accent)">${fairOdds.toFixed(2)}</div></div><div style="text-align:center;padding:8px;background:var(--bg4);border-radius:var(--radius-xs)"><div class="rlab">Edge</div><div style="font-size:20px;font-weight:900;color:${edge>=0?'var(--accent)':'var(--danger)'}">${edge>=0?'+':''}${edge.toFixed(1)}%</div></div></div><div style="background:${hasValue?'var(--accent-dim)':'var(--danger-dim)'};border:1px solid ${hasValue?'rgba(0,255,136,.2)':'rgba(255,68,85,.2)'};border-radius:var(--radius-sm);padding:12px;text-align:center"><div style="font-size:9px;color:var(--text2);text-transform:uppercase;font-weight:700;letter-spacing:.5px;margin-bottom:4px">Expected Value</div><div style="font-size:28px;font-weight:900;color:${hasValue?'var(--accent)':'var(--danger)'};letter-spacing:-1px">${ev>=0?'+':''}$${ev.toFixed(2)}</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Recommended Kelly Stake: $${stake.toFixed(2)}</div></div></div><div class="ib" style="margin-top:10px"><div class="it"><strong>How it works:</strong> A value bet exists when your estimated probability is higher than the bookmaker's implied probability.</div></div>`;},
+
+vV(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic">⚖️</div><div><div class="g-ttl">No-Vig Calculator</div><div class="g-sub">Remove juice, find Fair Odds</div></div></div>
+<div class="tabs" id="v-fmt"><div class="tab active" onclick="app.sVF('american',this)">American</div><div class="tab" onclick="app.sVF('decimal',this)">Decimal</div></div>
+<div class="ib"><div class="it">Enter odds for <strong>all outcomes</strong> to calculate vig-free probabilities.</div></div>
+<div class="sec"><div class="sec-lbl">Market Odds (${this.nvo})</div><div id="v-inps"></div></div>
+<button style="width:100%;padding:9px;background:transparent;border:1px dashed var(--border);border-radius:var(--radius-sm);color:var(--text2);font-size:10px;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:.5px" onclick="app.addVO()">+ Add Side</button>
+<div id="v-res"></div></div>`;},
+sVF(f,el){this.vf=f;document.querySelectorAll('#v-fmt .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');this.rVI()},
+iV(){this.nvo=2;this.rVI()},
+rVI(){const c=document.getElementById('v-inps');if(!c)return;const dv=this.vf==='american'?'-110':'1.91';let h='';for(let i=0;i<this.nvo;i++)h+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:9px;color:var(--text2);font-weight:600;min-width:16px">#${i+1}</span><input type="text" class="vo inp inp-sm" value="${dv}" oninput="app.cV()"></div>`;c.innerHTML=h;this.cV()},
+addVO(){if(this.nvo>=8)return;this.nvo++;this.rVI()},
+cV(){const inps=document.querySelectorAll('.vo');let t=0,ps=[];inps.forEach(inp=>{const v=inp.value.trim();if(!v)return;let d;if(this.vf==='american'){d=parseFloat(v.replace('+',''));d=d>0?(d/100)+1:(100/Math.abs(d))+1}else d=parseFloat(v);if(d>1){ps.push(1/d);t+=1/d}});if(ps.length<2)return;const vig=(t-1)*100,nv=ps.map(p=>(p/t)*100),fo=nv.map(p=>100/p);const el=document.getElementById('v-res');if(!el)return;let cards='';for(let i=0;i<ps.length;i++){const fa=fo[i]>=2?'+'+Math.round((fo[i]-1)*100):'-'+Math.round(100/(fo[i]-1));cards+=`<div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span style="font-size:7px;color:var(--text2);background:var(--card);padding:1px 4px;border-radius:2px">#${i+1}</span><span style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600">True Price</span></div><div style="display:flex;align-items:flex-end;justify-content:space-between"><div style="font-size:20px;font-weight:900;color:var(--accent)">${fa}</div><div style="text-align:right"><div style="font-size:7px;color:var(--text2);text-transform:uppercase;margin-bottom:1px">Probability</div><div style="font-size:13px;font-weight:700">${nv[i].toFixed(2)}%</div></div></div><div style="height:2px;background:var(--border);border-radius:2px;margin-top:5px;overflow:hidden"><div style="height:100%;background:var(--accent);border-radius:2px;width:${nv[i]}%"></div></div></div>`;}el.innerHTML=`<div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)"><span style="font-size:9px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px">Fair Odds</span><div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2px 5px"><div style="font-size:6px;color:var(--text2);text-transform:uppercase">Juice</div><div style="font-size:10px;font-weight:700">${vig.toFixed(2)}%</div></div></div>${cards}</div>`;},
+
+vK(){return`<div class="g-card"><div class="g-hdr"><div class="g-ic" style="background:linear-gradient(135deg,rgba(0,255,136,.1),rgba(0,204,106,.04));border-color:rgba(0,255,136,.15)">📈</div><div><div class="g-ttl">Kelly Criterion <span style="font-size:8px;font-weight:800;color:var(--accent);vertical-align:middle;margin-left:3px">VIP</span></div><div class="g-sub">Optimal bet sizing & Bankroll management</div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">1</span> Your Bet</div><div class="sec-row"><div class="inp-group"><label>Bankroll ($)</label><input type="number" id="k-bk" class="inp inp-sm" value="1000" oninput="app.cK()"></div><div class="inp-group"><label>Bookmaker Odds</label><input type="text" id="k-od" class="inp inp-sm" value="2.10" oninput="app.cK()"></div></div></div>
+<div class="sec"><div class="sec-lbl"><span class="n">2</span> True Probability</div>
+<div class="inp-wrap"><span class="px">%</span><input type="number" id="k-p" class="inp" style="padding-left:4px" value="50" oninput="app.cK()"></div>
+<div style="margin-top:8px"><label style="font-size:8px;color:var(--text2);text-transform:uppercase;font-weight:600;letter-spacing:.5px;margin-bottom:2px;display:block">Or enter Implied Probability</div><div class="inp-wrap"><span class="px">%</span><input type="number" id="k-ip" class="inp" style="padding-left:4px" placeholder="Auto from odds" oninput="app.cK()"></div></div></div>
+<div class="sec"><div class="sec-label"><span class="n">3</span> Risk Tolerance</div>
+<div class="rrow"><div class="rbtn" onclick="app.sKF(.25,this)"><div class="rl">Safe</div><div class="rv">0.25x</div></div><div class="rbtn act" onclick="app.sKF(.5,this)"><div class="rl">Standard</div><div class="rv">0.50x</div></div><div class="rbtn" onclick="app.sKF(1,this)"><div class="rl">Aggressive</div><div class="rv">1.00x</div></div></div>
+<div class="sr"><span class="slbl">0.1x</span><div class="strk"><input type="range" id="k-sl" min="10" max="100" value="50" oninput="app.cKSl()" style="flex:1"></div><div class="sv2" id="k-sv">0.50x</div></div>
+<div class="slbls"><span>Conservative</span><span>Full Kelly</span></div></div>
+<div id="k-res"></div>
+<div class="ctb"><div class="ctt"><strong>Pro Tip:</strong> Use fractional Kelly (0.25x-0.5x) for smoother bankroll growth with less volatility.</div><button class="ctbtn">Learn More About Kelly</button></div></div>`;},
+iK(){this.cK()},
+sKF(f,el){this.kf=f;document.querySelectorAll('.rbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');const sl=document.getElementById('k-sl');if(sl)sl.value=Math.round(f*100);const sv=document.getElementById('k-sv');if(sv)sv.textContent=f.toFixed(2)+'x';this.cK()},
+cKSl(){const v=parseInt(document.getElementById('k-sl').value)/100;this.kf=v;document.getElementById('k-sv').textContent=v.toFixed(2)+'x';document.querySelectorAll('.rbtn').forEach(b=>b.classList.remove('active'));if(v<=.3)document.querySelectorAll('.rbtn')[0].classList.add('active');else if(v<=.6)document.querySelectorAll('.rbtn')[1].classList.add('active');else document.querySelectorAll('.rbtn')[2].classList.add('active');this.cK()},
+cK(){
+const bk=parseFloat(document.getElementById('k-bk').value)||0;
+const odRaw=document.getElementById('k-od').value;
+const pInput=parseFloat(document.getElementById('k-p').value);
+const ipInput=parseFloat(document.getElementById('k-ip').value);
+let o,p;
+if(this.kof==='decimal')o=parseFloat(odRaw);
+else{const am=parseFloat(odRaw.replace('+',''));o=am>0?(am/100)+1:(100/Math.abs(am))+1}
+if(isNaN(o)||o<=1)return;
+if(!isNaN(ipInput)&&ipInput>0)p=ipInput/100;
+else if(!isNaN(pInput)&&pInput>0)p=pInput/100;
+else p=1/o;
+const q=1-p,kelly=((p*(o-1)-q)/(o-1)),adj=Math.max(0,kelly*this.kf),stake=bk*adj,ev=(p*(o-1))-q;
+const pct=adj*100;
+const dl=Math.floor(stake),ct=Math.round((stake-dl)*100).toString().padStart(2,'0');
+const fairOdds=1/p;
+const edge=((1/fairOdds)-(1/o))/(1/o)*100;
+const el=document.getElementById('k-res');if(!el)return;
+el.innerHTML=`<div class="wb ${ev>0?'pos':'neg'}"><div class="wh"><div class="wt2">Optimal Wager</div><div class="wbdg ${ev>0?'pos':'neg'}">${ev>0?'+EV':'No Edge'}</div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div><div class="wlab">Bet Amount</div><div class="wval ${ev>0?'':'neg'}">$${dl}<span class="ct">.${ct}</span></div></div><div class="wcpy" onclick="navigator.clipboard.writeText('${dl}.${ct}')">📋 Copy</div></div>
+<div class="wbar"><div class="wf ${ev>0?'pos':'neg'}" style="width:${Math.min(pct,100)}%"></div></div>
+<div class="wmeta"><span class="pct" style="color:${ev>0?'var(--accent)':'var(--danger)'}">${pct.toFixed(2)}% of Bankroll</span><span class="frac">${this.kf}x Kelly</span></div>
+<div class="scards"><div class="scard"><div class="sl">Expected Value</div><div class="sv ${ev>0?'':'dng'}">${ev>0?'+':''}${(ev*100).toFixed(2)}%</div></div><div class="scard"><div class="sl">True Win Prob.</div><div class="sv" style="color:var(--text)">${(p*100).toFixed(2)}%</div></div></div>
+<div class="vm"><div class="vmh"><div class="vml">Value Meter</div><div class="vmv" style="color:${edge>0?'var(--accent)':'var(--danger)'}">${edge>0?'+':''}${edge.toFixed(2)}%</div></div><div class="vmb"><div class="vmf ${edge>0?'pos':'neg'}" style="width:${Math.min(Math.abs(edge)*2,100)}%"></div></div><div class="vmlbls"><span>No Value</span><span>Strong Value</span></div></div>
+<div class="bd"><div class="bdh"><div class="bdt">Full Breakdown</div><div class="bdbg">VIP</div></div>
+<div class="bdr"><span class="bdl">Bankroll</span><span class="bdv">$${bk.toFixed(2)}</span></div>
+<div class="bdr"><span class="bdl">Bookmaker Odds</span><span class="bdv">${o.toFixed(2)}</span></div>
+<div class="bdr"><span class="bdl">Fair Odds</span><span class="bdv a">${fairOdds.toFixed(2)}</span></div>
+<div class="bdr"><span class="bdl">Edge</span><span class="bdv ${edge>0?'a':'d'}">${edge>0?'+':''}${edge.toFixed(2)}%</span></div>
+<div class="bdr"><span class="bdl">Full Kelly Stake</span><span class="bdv">$${Math.max(0,bk*kelly).toFixed(2)}</span></div>
+<div class="bdr"><span class="bdl">Projected Growth</span><div class="bdv a">${(p*Math.log(1+(bk*(bk-1))*this.kf)+(1-p)*Math.log(1-bk*this.kf)).toFixed(4)}</div></div></div></div>`;
+},
+};
+
+app.nav('home');
+</script>
+</body>
+</html>
+
